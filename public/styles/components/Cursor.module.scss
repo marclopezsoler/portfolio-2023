@@ -48,8 +48,8 @@
 }
 
 .shape_text {
-  width: 15px;
-  height: 33px;
+  width: 10px;
+  height: 18px;
 }
 
 .shape_notAllowed {
@@ -84,7 +84,7 @@
 /* Centered variants: offset by half their size so the hotspot is
    the middle of the shape, and scale around that center. */
 .variant_text .cursor_offset {
-  transform: translate(-7.5px, -16.5px);
+  transform: translate(-5px, -9px);
 }
 
 .variant_notAllowed .cursor_offset {

@@ -24,17 +24,18 @@ const ARROW = [
   "B...BBB.",
 ];
 
-/* Pixel I-beam for text fields, hotspot at its center. */
+/* Pixel I-beam for text fields, hotspot at its center. 5x9 blocks
+   at 2px = 10x18px. White stem and serifs with black outline, so
+   the whole shape reads on both themes (a black-only stem vanished
+   on dark, leaving two floating white bars). */
 const TEXT = [
   "BBBBB",
   "BWWWB",
-  "BBBBB",
-  "..B..",
-  "..B..",
-  "..B..",
-  "..B..",
-  "..B..",
-  "BBBBB",
+  ".BWB.",
+  ".BWB.",
+  ".BWB.",
+  ".BWB.",
+  ".BWB.",
   "BWWWB",
   "BBBBB",
 ];

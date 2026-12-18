@@ -16,12 +16,27 @@
     font-family: $font-mono;
     font-size: 0.9rem;
     color: var(--fg-55);
+    transition: color 0.2s;
+  }
+
+  /* Focused field: label brightens and a block-cursor accent
+     appears at the left of the label. */
+  div:focus-within label {
+    color: var(--fg);
+  }
+
+  div:focus-within label::before {
+    content: "█ ";
+    font-size: 0.7em;
+    vertical-align: 0.15em;
   }
 
   .name,
   .email,
   .message {
     width: 100%;
+    appearance: none;
+    -webkit-appearance: none;
     border: none;
     border-bottom: 1px solid var(--fg-35);
     background: transparent;
@@ -31,22 +46,45 @@
     color: var(--fg);
     font-family: $font-mono;
     font-size: 1rem;
+    line-height: 1.5;
     padding: 0.45rem 0;
     caret-color: var(--fg);
     transition: border-color 0.2s;
+
+    &::placeholder {
+      color: var(--fg-40);
+      font-family: $font-mono;
+      opacity: 1;
+    }
+
+    &::selection {
+      background: var(--fg);
+      color: var(--bg);
+    }
+
+    &:hover {
+      border-bottom-color: var(--fg-65);
+    }
 
     &:focus {
       border-bottom-color: var(--fg);
     }
 
+    /* Kill the browser autofill tint in both themes. */
     &:-webkit-autofill,
     &:-webkit-autofill:hover,
-    &:-webkit-autofill:focus {
+    &:-webkit-autofill:focus,
+    &:-webkit-autofill:active {
       -webkit-text-fill-color: var(--fg);
       -webkit-box-shadow: 0 0 0 1000px var(--bg) inset;
       box-shadow: 0 0 0 1000px var(--bg) inset;
       caret-color: var(--fg);
+      transition: background-color 9999s ease-in-out 0s;
     }
+  }
+
+  .message {
+    min-height: 7rem;
   }
 }
 
