@@ -70,6 +70,15 @@ body {
   box-sizing: border-box;
 }
 
+/* Text fields keep the native I-beam; the custom pixel cursor hides
+   itself over them (see Cursor.tsx). */
+input,
+textarea,
+select,
+[contenteditable] {
+  cursor: text;
+}
+
 ::-webkit-scrollbar {
   display: none;
 }
