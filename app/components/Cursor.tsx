@@ -72,12 +72,16 @@ function Cursor() {
 
   return (
     <>
-      <div ref={cursorRef} className={styles.cursor} aria-hidden="true"></div>
+      <div ref={cursorRef} className={styles.cursor} aria-hidden="true">
+        <span className={styles.cursor_ring}></span>
+      </div>
       <div
         ref={cursorSmallRef}
         className={styles.cursor_small}
         aria-hidden="true"
-      ></div>
+      >
+        <span className={styles.cursor_dot}></span>
+      </div>
     </>
   );
 }

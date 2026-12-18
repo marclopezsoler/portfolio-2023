@@ -1,5 +1,8 @@
 @import "/public/styles/utilities/variables.scss";
 
+/* The outer elements only carry the position (transform set from JS on
+   every frame, no transition). The inner ring/dot carry the size, so
+   scaling them never scales the position. */
 .cursor {
   position: fixed;
   top: 0;
@@ -7,16 +10,21 @@
   width: 20px;
   height: 20px;
   pointer-events: none;
-  background-color: transparent;
   mix-blend-mode: difference;
-  border-radius: 50%;
-  border: 2px solid $green;
-  /* Position is set with transform on every frame. Only the size and
-     colour animate, so the cursor never trails behind the pointer. */
-  transition: scale 0.15s linear, background-color 0.15s linear,
-    border-color 0.15s linear;
   will-change: transform;
   z-index: 999999;
+}
+
+.cursor_ring {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background-color: transparent;
+  border-radius: 50%;
+  border: 2px solid $green;
+  box-sizing: border-box;
+  transition: transform 0.15s linear, background-color 0.15s linear,
+    border-color 0.15s linear;
 }
 
 .cursor_small {
@@ -26,69 +34,75 @@
   width: 7.5px;
   height: 7.5px;
   pointer-events: none;
-  background-color: $green;
   mix-blend-mode: difference;
-  border-radius: 50%;
-  transition: scale 0.15s linear;
   will-change: transform;
   z-index: 999999;
 }
 
-.hovering {
-  scale: 0.75;
+.cursor_dot {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background-color: $green;
+  border-radius: 50%;
+  transition: transform 0.15s linear;
+}
+
+.hovering .cursor_ring {
+  transform: scale(0.75);
   background: $green;
   border: 2px solid $green;
 }
 
-.hovering_small {
-  scale: 0;
+.hovering_small .cursor_dot {
+  transform: scale(0);
 }
 
-.clickBig {
+.clickBig .cursor_ring {
   animation: doClickBig 0.3s forwards;
 }
 
 @keyframes doClickBig {
   0% {
-    scale: 1;
+    transform: scale(1);
   }
 
   33% {
-    scale: 0.5;
+    transform: scale(0.5);
     background: $green;
     border: 2px solid $green;
   }
 
   66% {
-    scale: 0.5;
+    transform: scale(0.5);
     background: $green;
     border: 2px solid $green;
   }
 
   100% {
-    scale: 1;
+    transform: scale(1);
   }
 }
 
-.clickSmall {
+.clickSmall .cursor_dot {
   animation: doClickSmall 0.3s forwards;
 }
 
 @keyframes doClickSmall {
   0% {
-    scale: 1;
+    transform: scale(1);
   }
 
   33% {
-    scale: 0;
+    transform: scale(0);
   }
 
   66% {
-    scale: 0;
+    transform: scale(0);
   }
 
   100% {
-    scale: 1;
+    transform: scale(1);
   }
 }
 
