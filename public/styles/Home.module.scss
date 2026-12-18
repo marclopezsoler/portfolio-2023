@@ -11,27 +11,19 @@
   width: 100%;
   max-width: 100vw;
   padding-top: calc(1em + 2em + 1.4rem + 1vw + 0.2em);
-
-  flex: 1;
-  flex-grow: 1;
-
   overflow-x: hidden;
 }
-
-//SECTION 1
 
 .home_section_1 {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 0;
   width: 100vw;
   max-width: 100vw;
   height: calc(100vh - (1em + 2em + 1.4rem + 1vw + 0.2em));
   margin-top: calc(-1 * ((3em + 4vw) / 3));
   padding-bottom: calc((3em + 4vw) / 3);
-
   overflow: hidden;
 }
 
@@ -46,7 +38,7 @@
 .title_parent {
   flex-direction: column;
   max-width: 100vw;
-  margin: 0 2em 0 2em;
+  margin: 0 2em;
 }
 
 .title_parent2 {
@@ -60,9 +52,8 @@
   text-align: center;
   color: $green;
   max-width: 1080px;
-  padding: 0;
+  padding: 0 0 2vh;
   margin: 0;
-  padding-bottom: 2vh;
 }
 
 .home_subtitle {
@@ -77,20 +68,14 @@
 }
 
 .animate_titleY {
-  font-family: $font-titles;
-  font-weight: 800;
   animation: animateTitleY 1.25s;
 }
 
 .animate_titleX {
-  font-family: $font-titles;
-  font-weight: 800;
   animation: animateTitleX 1.25s;
 }
 
 .animate_titleX2 {
-  font-family: $font-titles;
-  font-weight: 800;
   animation: animateTitleX2 1.25s;
 }
 
@@ -113,7 +98,6 @@
     opacity: 0;
     transform: translateX(800px);
   }
-
   100% {
     transform: translateX(0);
   }
@@ -124,7 +108,6 @@
     opacity: 0;
     transform: translateX(-800px);
   }
-
   100% {
     transform: translateX(0);
   }
@@ -134,13 +117,10 @@
   0% {
     opacity: 0;
   }
-
   100% {
     opacity: 1;
   }
 }
-
-//SECTION 2
 
 .home_section_2 {
   display: flex;
@@ -148,14 +128,13 @@
   align-items: center;
   width: 92%;
   max-width: 1080px;
-  padding: 4% 4% 12% 4%;
+  padding: 4% 4% 12%;
   color: $green;
   gap: 20px;
 
   .subtitle_part2 {
     text-align: center;
     margin: 0;
-    padding: 0;
     font-family: $font-titles;
     font-size: $h3;
     font-weight: 800;
@@ -165,7 +144,6 @@
   .p {
     text-align: center;
     margin: 0;
-    padding: 0;
     font-family: $font-texts;
     font-size: $big_p;
     font-weight: 400;
@@ -183,14 +161,10 @@
   grid-gap: 15px;
 }
 
-//SECTION 3
-
 .home_section_3 {
-  min-height: 100vh;
   width: 100%;
   max-width: 1080px;
-  padding-top: 15vh;
-
+  padding: 8vh 0 4vh;
   color: $green;
 }
 
@@ -206,7 +180,6 @@
   .h2 {
     text-align: center;
     margin: 0;
-    padding: 0;
     font-family: $font-titles;
     font-size: $h3;
     font-weight: 800;
@@ -215,15 +188,30 @@
 
   .p {
     margin: 0;
-    padding: 0;
     font-family: $font-texts;
     font-size: $big_p;
     font-weight: 400;
     padding-bottom: 0.8em;
+    max-width: 720px;
   }
 }
 
-//SECTION 4
+.highlight_parent {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  width: 100%;
+  align-items: stretch;
+}
+
+.all_projects_link {
+  margin-top: 1.2rem;
+  font-family: $font-titles;
+  font-weight: 700;
+  color: $green;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
 
 .home_section_4 {
   min-height: 70vh;
@@ -243,55 +231,24 @@
     font-weight: 600;
     font-size: $h2;
     margin: 0;
-    padding: 0;
   }
 
   .section4_subtitle {
     text-align: center;
-    margin: 0;
-    padding: 0;
     font-family: $font-texts;
     font-size: $big_p;
     font-weight: 400;
-    padding-bottom: 0.8em;
     margin: 0;
-    padding: 0;
   }
 }
-
-.highlight_parent {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  grid-template-rows: 155px 155px 155px 155px;
-  column-gap: 16px;
-  row-gap: 16px;
-  width: 100%;
-
-  > :nth-child(1) { grid-column: 1; grid-row: 1 / 3; }
-  > :nth-child(2) { grid-column: 2; grid-row: 2 / 4; }
-  > :nth-child(3) { grid-column: 1; grid-row: 3 / 5; }
-}
-
-@media only screen and (max-width: 600px) {
-  .highlight_parent {
-    grid-template-columns: 1fr;
-    grid-template-rows: repeat(3, 280px);
-    row-gap: 10px;
-
-    > :nth-child(1),
-    > :nth-child(2),
-    > :nth-child(3) {
-      grid-column: auto;
-      grid-row: auto;
-    }
-  }
-}
-
-//RESPONSIVE
 
 @media only screen and (max-width: 900px) {
   .home_subtitle {
     max-width: 80vw;
+  }
+
+  .highlight_parent {
+    grid-template-columns: 1fr;
   }
 }
 

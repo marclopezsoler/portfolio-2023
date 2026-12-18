@@ -1,52 +1,111 @@
-.highlight_box {
-  position: relative;
-  display: block;
-  overflow: hidden;
-  border-radius: 10px;
-  text-decoration: none;
-  height: 100%;
-  cursor: pointer;
+@import "/public/styles/utilities/variables.scss";
 
-  &:hover .image {
-    transform: scale(1.04);
+.highlight_box {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 1.6rem;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 10px;
+  color: $green;
+  text-decoration: none;
+  text-align: left;
+  transition: background-color 0.25s ease, color 0.25s ease,
+    border-color 0.25s ease, transform 0.25s ease;
+
+  &:hover {
+    background-color: $green;
+    color: $blue;
+    border-color: $green;
+    transform: translateY(-4px);
+
+    .subtitle,
+    .summary,
+    .context {
+      color: rgba(0, 0, 0, 0.72);
+    }
+
+    .tag {
+      border-color: rgba(0, 0, 0, 0.4);
+      color: $blue;
+    }
+
+    .arrow {
+      transform: translateX(4px);
+    }
   }
 }
 
-.image {
-  width: 100%;
-  height: 100%;
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  transition: transform 0.45s ease;
+.top_row {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  font-family: $font-texts;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
-.overlay {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  padding: 1.4rem 1.2rem;
-  background: linear-gradient(to top, rgba(0, 0, 0, 0.72) 0%, transparent 100%);
+.index {
+  font-family: $font-titles;
+  font-weight: 800;
+}
+
+.context {
+  color: rgba(255, 255, 255, 0.6);
+  transition: color 0.25s ease;
+}
+
+.arrow {
+  margin-left: auto;
+  font-family: $font-titles;
+  font-weight: 800;
+  transition: transform 0.25s ease;
 }
 
 .title {
-  color: #fff;
-  font-family: "Syne", sans-serif;
-  font-weight: 700;
-  font-size: 1rem;
-  margin: 0 0 0.2rem 0;
+  font-family: $font-titles;
+  font-weight: 800;
+  font-size: $h3_smaller;
+  line-height: 1.1;
+  margin: 0;
 }
 
 .subtitle {
-  color: rgba(255, 255, 255, 0.6);
-  font-family: "Inter", sans-serif;
-  font-size: 0.82rem;
-  font-weight: 400;
+  font-family: $font-titles;
+  font-weight: 600;
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.85);
+  margin: 0;
+  transition: color 0.25s ease;
 }
 
-@media only screen and (max-width: 600px) {
-  .highlight_box {
-    border-radius: 8px;
-  }
+.summary {
+  font-family: $font-texts;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.72);
+  margin: 0;
+  transition: color 0.25s ease;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: auto;
+  padding-top: 0.6rem;
+}
+
+.tag {
+  font-family: $font-texts;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  padding: 0.22rem 0.65rem;
+  transition: border-color 0.25s ease, color 0.25s ease;
 }

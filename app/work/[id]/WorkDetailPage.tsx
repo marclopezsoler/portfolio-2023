@@ -2,11 +2,10 @@
 
 import { useEffect } from "react";
 import { Helmet } from "react-helmet";
-
+import Link from "next/link";
 import { motion } from "framer-motion";
 
 import works from "@/app/_data/data";
-import ImageComponent from "@/app/components/ImageComponent";
 import NextWork from "@/app/components/NextWork";
 
 import styles from "@/public/styles/WorkDetail.module.scss";
@@ -15,110 +14,125 @@ interface WorkDetailParams {
   params: { id: string };
 }
 
-export async function generateMetadata({ params }: WorkDetailParams) {
-  const work = works.find((work) => work.id === params.id);
-  return { title: work ? `${work.title} | marc lópez portfolio` : 'marc lópez portfolio' };
-}
-
 export default function WorkDetailPage({ params }: WorkDetailParams) {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
 
-  const work = works.find((work) => work.id === params.id);
+  const workIndex = works.findIndex((work) => work.id === params.id);
+  const work = works[workIndex];
 
   if (!work) {
-    return <div>Work not found</div>;
+    return (
+      <main className={styles.not_found}>
+        <p className={styles.kicker}>projects</p>
+        <h1 className={styles.not_found_title}>Project not found</h1>
+        <Link href="/work" className={styles.back_link}>
+          {"<- back to all projects"}
+        </Link>
+      </main>
+    );
   }
 
-  const highestNum = works.reduce((max, w) => (w.num > max ? w.num : max), 0);
-  const nextWorkNum = work.num === highestNum ? 1 : work.num + 1;
+  const nextWork = works[(workIndex + 1) % works.length];
 
   return (
     <motion.div
-      className="container text-center  bg-black"
+      className="container text-center bg-black"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.35 }}
     >
-      <Helmet title={`${work.title} | marc lópez portfolio `} />
-      <div className={styles.work_detail}>
-        <section className={styles.landing_container}>
-          <div
-            className={styles.bg_image}
-            style={{
-              backgroundImage: `url(/assets/images/work/${work.id}/image1.${work.imageExt ?? 'jpg'})`,
-            }}
-          >
-            <div className={styles.main_gradient}></div>
-            <div className={styles.landing_text}>
-              <h1>{work.title}</h1>
+      <Helmet title={`${work.title} | marc lópez portfolio`} />
+      <main className={styles.work_detail}>
+        <header className={styles.hero}>
+          <Link href="/work" className={styles.back_link}>
+            {"<- all projects"}
+          </Link>
+          <p className={styles.kicker}>
+            {work.context}
+            {work.period ? ` / ${work.period}` : ""}
+          </p>
+          <h1 className={styles.title}>{work.title}</h1>
+          <p className={styles.subtitle}>{work.subtitle}</p>
+          <p className={styles.summary}>{work.summary}</p>
+          <div className={styles.tags}>
+            {work.tags.map((tag) => (
+              <span key={tag} className={styles.tag}>
+                {tag}
+              </span>
+            ))}
+          </div>
+          {work.link ? (
+            <a
+              href={work.link}
+              target="_blank"
+              rel="noreferrer"
+              className={styles.cta}
+            >
+              {work.linkLabel ?? "Open project"} {"->"}
+            </a>
+          ) : null}
+        </header>
+
+        <section className={styles.meta} aria-label="Project details">
+          <div className={styles.meta_item}>
+            <span className={styles.meta_label}>role</span>
+            <p className={styles.meta_value}>{work.role}</p>
+          </div>
+          <div className={styles.meta_item}>
+            <span className={styles.meta_label}>context</span>
+            <p className={styles.meta_value}>{work.context}</p>
+          </div>
+          {work.period ? (
+            <div className={styles.meta_item}>
+              <span className={styles.meta_label}>period</span>
+              <p className={styles.meta_value}>{work.period}</p>
             </div>
+          ) : null}
+          <div className={styles.meta_item}>
+            <span className={styles.meta_label}>stack</span>
+            <p className={styles.meta_value}>{work.stack.join(", ")}</p>
           </div>
         </section>
-        <section className={styles.first_section}>
-          <div className={styles.work_type}>
-            <span>{work.type}</span>
-          </div>
-          <div className={styles.detail_content}>
-            <div className={styles.info}>
-              <h2 id={styles.subtitle} className={styles.subtitle}>
-                {work.subtitle1}
-              </h2>
-              <p className={styles.description} id={styles.p}>
-                {work.description}
-              </p>
-            </div>
-            <div className={styles.details}>
-              <div className={work.roles ? "" : styles.hide}>
-                <span id={styles.span}>roles</span>
-                <p id={styles.p}>{work.roles}</p>
-              </div>
-              <div className={work.date ? "" : styles.hide}>
-                <span id={styles.span}>date</span>
-                <p id={styles.p}>{work.date}</p>
-              </div>
-              <div className={work.client ? "" : styles.hide}>
-                <span id={styles.span}>client</span>
-                <p id={styles.p}>{work.client}</p>
-              </div>
-              <div>
-                <span
-                  id={styles.span}
-                  className={work.link === "" ? styles.hide : ""}
-                >
-                  link
+
+        <section className={styles.section}>
+          <h2 className={styles.section_title}>overview</h2>
+          {work.description.map((paragraph) => (
+            <p key={paragraph.slice(0, 32)} className={styles.paragraph}>
+              {paragraph}
+            </p>
+          ))}
+        </section>
+
+        <section className={styles.section}>
+          <h2 className={styles.section_title}>what I built</h2>
+          <ol className={styles.highlights}>
+            {work.highlights.map((highlight, index) => (
+              <li key={highlight} className={styles.highlight}>
+                <span className={styles.highlight_index}>
+                  {String(index + 1).padStart(2, "0")}
                 </span>
-                <a
-                  href={work.link}
-                  id={styles.p}
-                  target="_blank"
-                  className={work.link === "" ? styles.hide : ""}
-                >
-                  {work.short_link}
-                </a>
-              </div>
-            </div>
-          </div>
-          <div className={styles.images_group}>
-            <ImageComponent workId={work.id} image_alt={work.image2_alt} numberImg={2} imageExt={work.imageExt} />
-            <ImageComponent workId={work.id} image_alt={work.image3_alt} numberImg={3} imageExt={work.imageExt} />
-            <ImageComponent workId={work.id} image_alt={work.image4_alt} numberImg={4} imageExt={work.imageExt} />
-            <div className={styles.two_images}>
-              <ImageComponent workId={work.id} image_alt={work.image5_alt} numberImg={5} imageExt={work.imageExt} />
-              <ImageComponent workId={work.id} image_alt={work.image6_alt} numberImg={6} imageExt={work.imageExt} />
-            </div>
-            <ImageComponent
-              workId={work.id}
-              image_alt={work.image7_alt}
-              numberImg={7}
-              imageExt={work.imageExt}
-            />
+                <span>{highlight}</span>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <section className={styles.section}>
+          <h2 className={styles.section_title}>stack</h2>
+          <div className={styles.stack}>
+            {work.stack.map((item) => (
+              <span key={item} className={styles.stack_item}>
+                {item}
+              </span>
+            ))}
           </div>
         </section>
-        <NextWork nextWork={nextWorkNum} />
-      </div>
+
+        <NextWork nextWork={nextWork} />
+      </main>
     </motion.div>
   );
 }

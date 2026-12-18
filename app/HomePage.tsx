@@ -2,11 +2,13 @@
 
 import { useEffect, useState } from "react";
 import { Helmet } from "react-helmet";
+import Link from "next/link";
 
 import { motion } from "framer-motion";
 
 import Highlight from "./components/Highlight";
 import MyBest from "./components/MyBest";
+import works from "./_data/data";
 
 import styles from "@/public/styles/Home.module.scss";
 
@@ -25,9 +27,11 @@ const HomePage = () => {
     setHomeLoads(count);
   }, []);
 
+  const featuredWorks = works.filter((work) => work.featured);
+
   return (
     <motion.div
-      className="container text-center  bg-black"
+      className="container text-center bg-black"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
@@ -87,7 +91,7 @@ const HomePage = () => {
               description="Integrating LLM orchestration (OpenAI, Anthropic APIs) and building automated AI agent loops directly into production application logic."
             />
             <MyBest
-              title={"SEO, Google Analytics and MyBusiness"}
+              title={"Backend & Data Engineering"}
               description="Structuring complex relational databases, handling real-time third-party streams, and optimizing vector mechanics like semantic search via pgvector and Elasticsearch."
             />
             <MyBest
@@ -108,29 +112,18 @@ const HomePage = () => {
           <div className={styles.highlight_container}>
             <h2 className={styles.h2}>highlighted projects</h2>
             <p className={styles.p}>
-              Check out a few highlighted projects, if you want to explore more
-              of them, go to the work section!
+              A product platform, an award-winning exhibition and an
+              open-source library. Open one for what I built and the stack
+              behind it, or browse the full list.
             </p>
             <div className={styles.highlight_parent}>
-              <Highlight
-                title={`funerary services website`}
-                image={`pfb_big.png`}
-                subtitle={`Next.js + Directus CMS`}
-                link={`work14`}
-              />
-              <Highlight
-                title={`stroke assessment toolkit`}
-                image={`race_big.png`}
-                subtitle={`mobile + dashboard`}
-                link={`work15`}
-              />
-              <Highlight
-                title={`generative splatter paintings`}
-                image={`pollock.png`}
-                subtitle={`final degree project`}
-                link={`work5`}
-              />
+              {featuredWorks.map((work, index) => (
+                <Highlight key={work.id} work={work} index={index} />
+              ))}
             </div>
+            <Link href="/work" className={styles.all_projects_link}>
+              {"see all projects ->"}
+            </Link>
           </div>
         </section>
         <section className={styles.home_section_4}>

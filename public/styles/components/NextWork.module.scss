@@ -3,44 +3,82 @@
 .main {
   width: 100%;
   max-width: 1080px;
-  font-family: $font-texts;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 1.2rem;
+  padding-bottom: 5rem;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  box-sizing: border-box;
+  padding: 2rem;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 10px;
   color: $green;
-  text-align: center;
-  z-index: 1;
+  text-decoration: none;
+  text-align: left;
+  transition: background-color 0.25s ease, color 0.25s ease,
+    border-color 0.25s ease;
+
+  &:hover {
+    background-color: $green;
+    color: $blue;
+    border-color: $green;
+
+    .kicker,
+    .subtitle {
+      color: rgba(0, 0, 0, 0.72);
+    }
+
+    .arrow {
+      transform: translateX(4px);
+    }
+  }
 }
 
-.text {
-  font-weight: 300;
-  font-size: $span;
+.kicker {
+  font-family: $font-texts;
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.6);
+  transition: color 0.25s ease;
 }
 
-.link_parent{
-
-   &:hover {
-      .finger {
-         opacity: 1;
-      }
-   }
+.title {
+  font-family: $font-titles;
+  font-weight: 800;
+  font-size: $h3;
+  line-height: 1.1;
 }
 
-.link {
+.subtitle {
+  font-family: $font-texts;
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.72);
+  transition: color 0.25s ease;
+}
+
+.arrow {
+  position: absolute;
+  top: 2rem;
+  right: 2rem;
+  font-family: $font-titles;
+  font-weight: 800;
+  font-size: 1.4rem;
+  transition: transform 0.25s ease;
+}
+
+.all_link {
+  align-self: center;
   font-family: $font-titles;
   font-weight: 600;
-  text-decoration: underline;
   color: $green;
-}
-
-.finger {
-  opacity: 0;
-  transition: 0.2s;
-}
-
-@media only screen and (max-width: 600px) {
-  .finger{
-    display: none;
-  }
-
-.text{
-  font-size: $mobile_span;
-}
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }

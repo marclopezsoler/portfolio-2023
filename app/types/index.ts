@@ -1,40 +1,28 @@
-import { Dispatch, SetStateAction } from 'react';
+import { Dispatch, SetStateAction } from "react";
 
 export interface Work {
-  num: number;
   id: string;
   title: string;
-  subtitle1: string;
-  category: string;
-  type: string;
-  description: string;
-  roles: string;
-  date: string;
-  client: string;
-  short_link: string;
-  link: string;
-  image1_alt: string;
-  image2_alt: string;
-  image3_alt: string;
-  image4_alt: string;
-  image5_alt: string;
-  image6_alt: string;
-  image7_alt: string;
-  imageExt?: string;
+  subtitle: string;
+  summary: string;
+  description: string[];
+  context: string;
+  role: string;
+  period?: string;
+  stack: string[];
+  highlights: string[];
+  tags: string[];
+  featured?: boolean;
+  link?: string;
+  linkLabel?: string;
 }
 
 export interface WorkCategoryProps {
   works: Work[];
-  categoryType: string;
-  hoveredItemId: string | null;
-  setHoveredItemId: Dispatch<SetStateAction<string | null>>;
-  localX: number;
-  localY: number;
 }
 
 export interface WorkCategoryMobileProps {
   works: Work[];
-  categoryType: string;
 }
 
 export interface ImageComponentProps {
@@ -45,14 +33,12 @@ export interface ImageComponentProps {
 }
 
 export interface NextWorkProps {
-  nextWork: number;
+  nextWork: Work;
 }
 
 export interface HighlightProps {
-  title: string;
-  image: string;
-  subtitle: string;
-  link: string;
+  work: Work;
+  index: number;
 }
 
 export interface IconProps {
