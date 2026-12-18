@@ -1,33 +1,50 @@
 "use client";
-import styles from "@/public/styles/components/Header.module.scss";
+
 import Link from "next/link";
-import { useState } from "react";
+import { usePathname } from "next/navigation";
+
+import styles from "@/public/styles/components/Header.module.scss";
+
+const navItems = [
+  { href: "/work", label: "work" },
+  { href: "/about", label: "about" },
+  { href: "/contact", label: "contact" },
+];
 
 export default function Header() {
-  const [isMenuOpen, setMenuOpen] = useState(false);
-
-  const toggleMenu = () => {
-    setMenuOpen(!isMenuOpen);
-  };
-
-  const closeMenu = () => {
-    setMenuOpen(false);
-  };
+  const pathname = usePathname() ?? "/";
+  const pathLabel =
+    pathname === "/" ? "marc@barcelona:~" : `marc@barcelona:~${pathname}`;
 
   return (
     <>
-    <nav className={`${styles.nav_extended}`}>
-      <button className={styles.toggle} onClick={toggleMenu}>{isMenuOpen ? "x" : "m"}</button>
-      <div className={` ${isMenuOpen ? styles.show_element : styles.hide_element} ${styles.nav_menu_parent}`}>
-        <div className={styles.nav_menu}>
-          <Link href="/" className={`${styles.menu_item} ${isMenuOpen ? "" : styles.hide1}`} onClick={closeMenu}>home</Link>
-          <Link href="/work" className={`${styles.menu_item} ${isMenuOpen ? "" : styles.hide2}`} onClick={closeMenu}>work</Link>
-          <Link href="/about" className={`${styles.menu_item} ${isMenuOpen ? "" : styles.hide3}`} onClick={closeMenu}>about</Link>
-          <Link href="/contact" className={`${styles.menu_item} ${isMenuOpen ? "" : styles.hide4}`} onClick={closeMenu}>contact</Link>
-        </div>
+      <div className={styles.crosshairs} aria-hidden="true">
+        <span className={`${styles.cross} ${styles.cross_tl}`} />
+        <span className={`${styles.cross} ${styles.cross_tr}`} />
+        <span className={`${styles.cross} ${styles.cross_bl}`} />
+        <span className={`${styles.cross} ${styles.cross_br}`} />
       </div>
-    </nav>
-    <div className={` ${isMenuOpen ? styles.show_elementBg: styles.hide_elementBg} ${styles.background}`}></div>
+      <header className={styles.header}>
+        <Link href="/" className={styles.path} aria-label="Home">
+          {pathLabel}
+        </Link>
+        <nav className={styles.nav} aria-label="Main">
+          {navItems.map((item) => {
+            const active =
+              pathname === item.href || pathname.startsWith(`${item.href}/`);
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={`${styles.nav_link} ${active ? styles.active : ""}`}
+                aria-current={active ? "page" : undefined}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
+        </nav>
+      </header>
     </>
   );
 }

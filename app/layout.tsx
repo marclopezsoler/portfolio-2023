@@ -86,7 +86,7 @@ const RootLayout = ({ children }: RootLayoutProps) => {
           content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
         />
         <link rel="manifest" href="./manifest.webmanifest" />
-        <link rel="icon" href="./icon.ico" type="image/x-icon" />
+        <link rel="icon" href="/icon.svg" type="image/svg+xml" />
         <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
         <script
           type="application/ld+json"
@@ -96,7 +96,7 @@ const RootLayout = ({ children }: RootLayoutProps) => {
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
           rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;800&family=Inter:wght@200;300;400;500;600;700;800;900&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;800&family=Inter:wght@200;300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap"
         />
         <Script
           strategy="afterInteractive"

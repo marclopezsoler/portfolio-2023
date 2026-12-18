@@ -2,24 +2,25 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { Helmet } from "react-helmet";
+import Link from "next/link";
 import { motion } from "framer-motion";
 
 import works from "../_data/data";
-import WorkCategory from "../components/WorkCategory";
 
-import styles from "@/public/styles/Work.module.scss";
+import styles from "@/public/styles/Minimal.module.scss";
 
-const filters = [
-  "all",
-  "product",
-  "ai",
-  "chatbots",
-  "mobile",
-  "health",
-  "commerce",
-  "personal",
-  "open source",
-];
+const filters = ["all", "product", "ai", "chatbots", "mobile"];
+
+const shortNames: Record<string, string> = {
+  nexen: "nexen",
+  "citizen-ai-assistant": "citizen-ai",
+  "ai-chat-voice-agents": "voice-agents",
+  neuragest: "neuragest",
+  notiflow: "notiflow",
+  "rag-embeddings-research": "rag-research",
+  "stroke-assessment-toolkit": "stroke-toolkit",
+  "funerary-services-platform": "funerary-platform",
+};
 
 const WorkPage = () => {
   const [activeFilter, setActiveFilter] = useState("all");
@@ -38,46 +39,72 @@ const WorkPage = () => {
 
   return (
     <motion.div
-      className="container text-center bg-black"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.35 }}
     >
       <Helmet title="work | marc lópez portfolio" />
-      <main className={styles.main}>
-        <header className={styles.header}>
-          <p className={styles.kicker}>selected work</p>
-          <h1 className={styles.heading}>projects</h1>
-          <p className={styles.intro}>
-            Products, platforms and research I have built end to end, from
-            AI assistants in production to open-source tools and interactive
-            exhibitions. Open a project for what I built, the stack and my
-            role in it.
-          </p>
-          <div className={styles.filters} role="group" aria-label="Filter projects">
-            {filters.map((filter) => (
-              <button
-                key={filter}
-                type="button"
-                onClick={() => setActiveFilter(filter)}
-                className={`${styles.filter} ${
-                  activeFilter === filter ? styles.filter_active : ""
-                }`}
-                aria-pressed={activeFilter === filter}
-              >
-                {filter}
-              </button>
+      <main className={styles.page}>
+        <div className={styles.work_grid}>
+          <header>
+            <p className={styles.kicker}>
+              {`// ${String(works.length).padStart(2, "0")} projects`}
+            </p>
+            <h1 className={styles.title}>work</h1>
+            <div
+              className={styles.filters}
+              role="group"
+              aria-label="Filter projects"
+            >
+              {filters.map((filter, index) => (
+                <span key={filter}>
+                  {index > 0 ? <span aria-hidden="true">/ </span> : null}
+                  <button
+                    type="button"
+                    onClick={() => setActiveFilter(filter)}
+                    className={
+                      activeFilter === filter ? styles.filter_active : ""
+                    }
+                    aria-pressed={activeFilter === filter}
+                  >
+                    {filter}
+                  </button>
+                </span>
+              ))}
+            </div>
+            <p className={styles.count}>
+              {visibleWorks.length}{" "}
+              {visibleWorks.length === 1 ? "project" : "projects"}
+            </p>
+            <p className={styles.sr_only}>
+              Selected projects by Marc López:{" "}
+              {works.map((work) => `${work.title}, ${work.subtitle}`).join(". ")}
+              .
+            </p>
+          </header>
+          <ul className={styles.index_list}>
+            {visibleWorks.map((work) => (
+              <li key={work.id}>
+                <Link
+                  href={`/work/${work.id}`}
+                  className={styles.index_row}
+                  title={`${work.title}: ${work.subtitle}`}
+                >
+                  <span className={styles.index_num}>
+                    {String(works.indexOf(work) + 1).padStart(2, "0")}
+                  </span>
+                  <span className={styles.index_name}>
+                    {shortNames[work.id] ?? work.title.toLowerCase()}
+                  </span>
+                  <span className={styles.index_arrow} aria-hidden="true">
+                    {"->"}
+                  </span>
+                </Link>
+              </li>
             ))}
-          </div>
-          <p className={styles.count}>
-            {visibleWorks.length}{" "}
-            {visibleWorks.length === 1 ? "project" : "projects"}
-          </p>
-        </header>
-        <section className={styles.work_container}>
-          <WorkCategory works={visibleWorks} />
-        </section>
+          </ul>
+        </div>
       </main>
     </motion.div>
   );

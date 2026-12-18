@@ -4,22 +4,16 @@
    "display": "standalone",
    "scope": "/",
    "start_url": "/",
-   "name": "marc lópez portfolio",
+   "name": "marc l\u00f3pez portfolio",
    "short_name": "marc_lopez_portfolio",
-   "description": "This is Marc López's portfolio website, where you can check all his projects and experience.",
+   "description": "This is Marc L\u00f3pez's portfolio website, where you can check all his projects and experience.",
    "prefer_related_applications": true,
    "icons": [
       {
-         "src": "../public/assets/icons/icon_512.png",
-         "sizes": "512x512",
-         "type": "image/png",
-         "purpose": "maskable"
-      },
-      {
-         "src": "../public/assets/icons/icon_192.png",
-         "sizes": "192x192",
-         "type": "image/png",
-         "purpose": "maskable"
+         "src": "/icon.svg",
+         "sizes": "any",
+         "type": "image/svg+xml",
+         "purpose": "any"
       }
    ]
 }

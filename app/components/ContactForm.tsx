@@ -53,47 +53,43 @@ export default function ContactForm() {
   return (
     <form onSubmit={sendEmail} className={styles.main}>
       <div>
-        <label>Name *</label>
+        <label htmlFor="contact-name">name</label>
         <input
+          id="contact-name"
           type="text"
           name="user_name"
           value={name}
           className={styles.name}
-          placeholder="Enter your name"
           required
           onChange={(e) => setName(e.target.value)}
         />
       </div>
       <div>
-        <label>Email *</label>
+        <label htmlFor="contact-email">email</label>
         <input
+          id="contact-email"
           type="email"
           name="user_email"
           value={email}
           className={styles.email}
-          placeholder="Enter your email address"
           required
           onChange={(e) => setEmail(e.target.value)}
         />
       </div>
       <div>
-        <label>Message *</label>
+        <label htmlFor="contact-message">message</label>
         <textarea
+          id="contact-message"
           name="message"
           value={message}
           className={styles.message}
-          placeholder="Say something..."
+          rows={4}
           required
           onChange={(e) => setMessage(e.target.value)}
         />
       </div>
-      <button className={styles.button_parent} disabled={loading}>
-        <input
-          type="submit"
-          value={loading ? "SENDING..." : "SEND MESSAGE"}
-          className={styles.button}
-          disabled={loading}
-        />
+      <button type="submit" className={styles.button} disabled={loading}>
+        {loading ? "sending..." : "send ->"}
       </button>
     </form>
   );

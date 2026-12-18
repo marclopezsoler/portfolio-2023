@@ -2,42 +2,36 @@
 
 .footer {
   flex-shrink: 0;
+  margin: 0 14px 14px;
+  padding: 1.5rem clamp(1.25rem, 4vw, 3rem) 1.75rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
   align-items: center;
-  justify-content: center;
-  gap: 1em;
+  justify-content: space-between;
+  gap: 1rem 3rem;
+  font-family: $font-mono;
+  font-size: 0.85rem;
+  position: relative;
   z-index: 2;
 }
 
 .footer_row {
-  font-size: $tags;
-
-  &:nth-child(1) {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: center;
-    margin: 2em 2em 0 2em;
-    gap: 1em;
-  }
-
-  &:nth-child(2) {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    margin: 0 2em 2em 2em;
-  }
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 2rem;
 }
 
 .footer_link {
-  font-family: $font-titles;
-  color: $green;
+  color: rgba(255, 255, 255, 0.55);
   text-decoration: none;
+  &:hover { color: #fff; text-decoration: underline; text-underline-offset: 0.4em; }
 }
 
 .footer_copy {
-  font-family: $font-titles;
-  color: $green;
+  color: rgba(255, 255, 255, 0.35);
+}
+
+@media (max-width: 900px) {
+  .footer { margin: 0 8px 8px; padding: 1.25rem 1rem 1.5rem; }
 }

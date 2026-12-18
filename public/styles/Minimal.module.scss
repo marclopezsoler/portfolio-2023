@@ -1,0 +1,246 @@
+@import "/public/styles/utilities/variables.scss";
+
+$hairline: rgba(255, 255, 255, 0.18);
+$gray: rgba(255, 255, 255, 0.55);
+$gray-dim: rgba(255, 255, 255, 0.35);
+
+.page {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 100vh;
+  padding: 8.5rem clamp(2rem, 7vw, 7rem) 4rem;
+  color: #fff;
+  font-family: $font-texts;
+}
+
+.mono {
+  font-family: $font-mono;
+  font-size: 0.85rem;
+  letter-spacing: 0.02em;
+  color: $gray;
+}
+
+.kicker {
+  font-family: $font-mono;
+  font-size: 0.9rem;
+  color: $gray;
+  margin: 0 0 1.25rem;
+}
+
+.title {
+  font-family: $font-texts;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+  text-transform: lowercase;
+  font-size: clamp(3.5rem, 9vw, 8.5rem);
+  margin: 0;
+  color: #fff;
+}
+
+.lede {
+  font-size: clamp(1.1rem, 1.6vw, 1.45rem);
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.85);
+  margin: 1.75rem 0 0;
+  max-width: 34rem;
+  line-height: 1.45;
+}
+
+.block_cursor {
+  display: inline-block;
+  width: 0.55em;
+  height: 1em;
+  margin-left: 0.35em;
+  vertical-align: -0.12em;
+  background: #fff;
+  animation: blink 1.1s steps(1) infinite;
+}
+
+@keyframes blink {
+  0%, 55% { opacity: 1; }
+  56%, 100% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .block_cursor { animation: none; }
+}
+
+.text_link {
+  display: inline-block;
+  margin-top: 2.5rem;
+  font-family: $font-mono;
+  font-size: 1rem;
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 0.45em;
+  text-decoration-color: $gray-dim;
+  transition: text-decoration-color 0.2s;
+  &:hover { text-decoration-color: #fff; }
+}
+
+.edge_left,
+.edge_right {
+  position: absolute;
+  bottom: 7.5rem;
+  font-family: $font-mono;
+  font-size: 0.8rem;
+  color: $gray-dim;
+}
+.edge_left { left: clamp(2rem, 7vw, 7rem); }
+.edge_right { right: clamp(2rem, 7vw, 7rem); }
+
+.hero {
+  min-height: calc(100vh - 16rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.bottom_bar {
+  border-top: 1px solid $hairline;
+  padding-top: 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 4rem;
+  font-family: $font-mono;
+  font-size: 0.9rem;
+  a {
+    color: #fff;
+    text-decoration: none;
+    span { color: $gray-dim; margin-right: 1.25rem; }
+    &:hover { text-decoration: underline; text-underline-offset: 0.4em; }
+  }
+}
+
+.sr_only {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* work */
+.work_grid {
+  display: grid;
+  grid-template-columns: minmax(16rem, 1fr) 1.2fr;
+  gap: 4rem;
+  align-items: start;
+}
+
+.filters {
+  margin-top: 3rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.9rem;
+  font-family: $font-mono;
+  font-size: 0.95rem;
+  color: $gray-dim;
+  button {
+    background: none; border: 0; padding: 0;
+    font: inherit; color: $gray; cursor: none;
+    &:hover { color: #fff; }
+  }
+  .filter_active { color: #fff; text-decoration: underline; text-underline-offset: 0.4em; }
+}
+
+.count {
+  margin-top: 1rem;
+  font-family: $font-mono;
+  font-size: 0.8rem;
+  color: $gray-dim;
+}
+
+.index_list { list-style: none; margin: 0; padding: 0; }
+.index_row {
+  display: flex;
+  align-items: baseline;
+  gap: 2rem;
+  padding: 1.05rem 0.25rem;
+  border-top: 1px solid $hairline;
+  color: $gray;
+  text-decoration: none;
+  transition: color 0.15s, padding-left 0.15s;
+  .index_num { font-family: $font-mono; font-size: 0.85rem; color: $gray-dim; }
+  .index_name {
+    font-size: clamp(1.3rem, 2.2vw, 1.9rem);
+    font-weight: 400; letter-spacing: -0.02em; text-transform: lowercase;
+  }
+  .index_arrow { margin-left: auto; opacity: 0; transition: opacity 0.15s; font-family: $font-mono; }
+  &:hover, &:focus-visible { color: #fff; padding-left: 0.75rem; .index_arrow { opacity: 1; } }
+}
+.index_list li:last-child .index_row { border-bottom: 1px solid $hairline; }
+
+/* detail + about + contact */
+.split {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: clamp(3rem, 7vw, 8rem);
+  align-items: start;
+}
+
+.back_link {
+  display: inline-block;
+  font-family: $font-mono; font-size: 0.9rem;
+  color: $gray; text-decoration: none; margin-bottom: 3.5rem;
+  &:hover { color: #fff; }
+}
+
+.meta { margin-top: 3.5rem; max-width: 34rem; }
+.meta_row {
+  display: grid;
+  grid-template-columns: 7.5rem 1fr;
+  gap: 1.5rem;
+  padding: 0.8rem 0;
+  border-top: 1px solid $hairline;
+  font-family: $font-mono; font-size: 0.9rem;
+  .meta_label { color: $gray-dim; }
+  .meta_value { color: rgba(255,255,255,0.9); margin: 0; line-height: 1.5; }
+}
+.meta_row:last-child { border-bottom: 1px solid $hairline; }
+
+.section { margin-top: 5rem; max-width: 46rem; }
+.section_title {
+  font-family: $font-mono; font-size: 0.9rem; font-weight: 400;
+  color: $gray; margin: 0 0 1.5rem; text-transform: lowercase;
+}
+.paragraph {
+  font-size: 1.05rem; font-weight: 300; line-height: 1.75;
+  color: rgba(255,255,255,0.82); margin: 0 0 1.25rem;
+}
+.paragraph b { color: #fff; font-weight: 500; }
+
+.highlights { list-style: none; margin: 0; padding: 0; }
+.highlight {
+  display: flex; gap: 1.75rem; align-items: baseline;
+  padding: 0.95rem 0; border-top: 1px solid $hairline;
+  font-size: 1rem; font-weight: 300; color: rgba(255,255,255,0.88); line-height: 1.55;
+  .highlight_index { font-family: $font-mono; font-size: 0.8rem; color: $gray-dim; }
+}
+.highlights li:last-child { border-bottom: 1px solid $hairline; }
+
+.tags { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; font-family: $font-mono; font-size: 0.85rem; color: $gray; }
+
+.next_bar {
+  margin-top: 6rem; border-top: 1px solid $hairline; padding-top: 1.5rem;
+  display: flex; justify-content: space-between; gap: 2rem; flex-wrap: wrap;
+  font-family: $font-mono; font-size: 0.95rem; color: $gray-dim;
+  a { color: #fff; text-decoration: none; &:hover { text-decoration: underline; text-underline-offset: 0.4em; } }
+}
+
+.links_row {
+  margin-top: 4rem; display: flex; flex-wrap: wrap; gap: 1rem 3rem;
+  font-family: $font-mono; font-size: 0.95rem;
+  a { color: #fff; text-decoration: none; &:hover { text-decoration: underline; text-underline-offset: 0.4em; } }
+}
+
+@media (max-width: 900px) {
+  .page { padding: 7rem 1.5rem 3rem; }
+  .work_grid, .split { grid-template-columns: 1fr; gap: 3rem; }
+  .hero { min-height: calc(100vh - 14rem); }
+  .edge_left, .edge_right { display: none; }
+  .title { font-size: clamp(3rem, 14vw, 5rem); }
+  .meta_row { grid-template-columns: 6rem 1fr; }
+}
