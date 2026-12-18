@@ -160,3 +160,88 @@ html {
   outline: 1px solid var(--fg-55);
   outline-offset: 3px;
 }
+
+/* Metal theme: dark steel tokens over the WebGL shader background
+   (MetalBackground.tsx). --bg stays a solid dark steel so panels,
+   dropdowns, palette and inverted hover text remain readable;
+   the shader only shows as the page background. */
+html[data-theme="metal"] {
+  --bg: #101315;
+  --fg: #f4f7f9;
+  --fg-90: rgba(244, 247, 249, 0.92);
+  --fg-88: rgba(244, 247, 249, 0.9);
+  --fg-85: rgba(244, 247, 249, 0.87);
+  --fg-82: rgba(244, 247, 249, 0.84);
+  --fg-75: rgba(244, 247, 249, 0.78);
+  --fg-65: rgba(244, 247, 249, 0.68);
+  --fg-55: rgba(244, 247, 249, 0.58);
+  --fg-40: rgba(244, 247, 249, 0.44);
+  --fg-35: rgba(244, 247, 249, 0.38);
+  --hairline: rgba(220, 230, 238, 0.32);
+  --dot: rgba(230, 238, 245, 0.1);
+  --header-bg: rgba(16, 19, 21, 0.66);
+  color-scheme: dark;
+  background-color: #14171a;
+}
+
+.metal_background {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  /* static steel fallback if WebGL is unavailable */
+  background: linear-gradient(
+    135deg,
+    #3a3f44 0%,
+    #14171a 45%,
+    #454c52 70%,
+    #1a1e22 100%
+  );
+}
+
+html[data-theme="metal"] body {
+  background-color: #14171a;
+  background-image: none;
+}
+
+/* dotted grid above the shader, content above both */
+html[data-theme="metal"] .content::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: radial-gradient(circle, var(--dot) 1px, transparent 1px);
+  background-size: 28px 28px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+html[data-theme="metal"] .main,
+html[data-theme="metal"] footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* metallic gradient frame */
+html[data-theme="metal"] .content::before {
+  border: 1px solid;
+  border-image: linear-gradient(
+      135deg,
+      #8b959d,
+      #2c3237 40%,
+      #c7d0d7 60%,
+      #3a4147
+    )
+    1;
+}
+
+/* matte bars become brushed steel instead of flat black */
+html[data-theme="metal"] .frame_matte {
+  background: linear-gradient(180deg, #23282d, #14171a 55%, #2b3137);
+}
+
+html[data-theme="metal"] header {
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
