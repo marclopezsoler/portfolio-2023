@@ -102,7 +102,38 @@
   font: inherit;
   color: var(--fg-55);
   white-space: nowrap;
+  cursor: pointer;
   &:hover { color: var(--fg); }
+  &:focus-visible {
+    color: var(--fg);
+    outline: 1px solid var(--fg);
+    outline-offset: 3px;
+  }
+}
+
+.theme_button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.35rem;
+  height: 1.35rem;
+  padding: 0;
+}
+
+.theme_icon {
+  display: block;
+  width: 1.05rem;
+  height: 1.05rem;
+  transition: transform 0.25s ease;
+}
+
+.theme_button:hover .theme_icon {
+  transform: rotate(22.5deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme_icon { transition: none; }
+  .theme_button:hover .theme_icon { transform: none; }
 }
 
 .selector {

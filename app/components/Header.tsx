@@ -9,6 +9,43 @@ import { usePreferences } from "./LanguageThemeProvider";
 
 import styles from "@/public/styles/components/Header.module.scss";
 
+/* Techy stroke icons: sun = core + short square-capped rays, moon = crescent outline. */
+function SunIcon() {
+  return (
+    <svg
+      className={styles.theme_icon}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.6"
+      strokeLinecap="square"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <circle cx="12" cy="12" r="3.4" />
+      <path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1" />
+    </svg>
+  );
+}
+
+function MoonIcon() {
+  return (
+    <svg
+      className={styles.theme_icon}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.6"
+      strokeLinecap="square"
+      strokeLinejoin="miter"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path d="M20.4 13.2A8.8 8.8 0 1 1 10.8 3.6a7.4 7.4 0 1 0 9.6 9.6Z" />
+    </svg>
+  );
+}
+
 export default function Header() {
   const pathname = usePathname() ?? "/";
   const { lang, setLang, theme, toggleTheme, t } = usePreferences();
@@ -152,14 +189,17 @@ export default function Header() {
             </div>
             <button
               type="button"
-              className={styles.control_button}
+              className={`${styles.control_button} ${styles.theme_button}`}
               aria-pressed={theme === "light"}
               aria-label={
                 theme === "dark" ? t.header.themeToLight : t.header.themeToDark
               }
+              title={
+                theme === "dark" ? t.header.themeToLight : t.header.themeToDark
+              }
               onClick={toggleTheme}
             >
-              [{theme === "dark" ? t.header.light : t.header.dark}]
+              {theme === "dark" ? <SunIcon /> : <MoonIcon />}
             </button>
           </div>
         </div>
