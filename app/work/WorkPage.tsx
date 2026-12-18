@@ -70,14 +70,13 @@ const WorkPage = () => {
                     }
                     aria-pressed={activeFilter === filter}
                   >
-                    {t.work.filters[filter] ?? filter}
+                    {"--"}{t.work.filters[filter] ?? filter}
                   </button>
                 </span>
               ))}
             </div>
             <p className={styles.count}>
-              {visibleWorks.length}{" "}
-              {visibleWorks.length === 1 ? t.work.project : t.work.projects}
+              {`// ${visibleWorks.length}/${works.length} ${t.work.projects}`}
             </p>
             <p className={styles.sr_only}>
               Selected projects by Marc López:{" "}
@@ -99,10 +98,13 @@ const WorkPage = () => {
                   }`}
                 >
                   <span className={styles.index_num}>
-                    {String(works.indexOf(work) + 1).padStart(2, "0")}
+                    {`[${String(works.indexOf(work) + 1).padStart(2, "0")}]`}
                   </span>
                   <span className={styles.index_name}>
-                    {shortNames[work.id] ?? work.title.toLowerCase()}
+                    {`./${shortNames[work.id] ?? work.title.toLowerCase()}`}
+                  </span>
+                  <span className={styles.index_meta} aria-hidden="true">
+                    {`${work.tags.find((tag) => filters.includes(tag)) ?? work.tags[0]} · ${work.stack.slice(0, 2).join("/").toLowerCase()}`}
                   </span>
                   <span className={styles.index_arrow} aria-hidden="true">
                     {"->"}

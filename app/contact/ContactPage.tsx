@@ -27,7 +27,7 @@ const ContactPage = () => {
           <header>
             <p className={styles.kicker}>{t.contact.kicker}</p>
             <h1 className={styles.title}>{t.contact.title}</h1>
-            <p className={styles.lede}>{t.contact.lede}</p>
+            <p className={`${styles.lede} ${styles.lede_mono}`}>{`// ${t.contact.lede}`}</p>
           </header>
           <section aria-label={t.contact.formLabel}>
             <ContactForm />

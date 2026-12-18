@@ -48,19 +48,21 @@ const AboutPage = () => {
 
         <section className={styles.section}>
           <h2 className={styles.section_title}>{t.about.background}</h2>
-          <p className={styles.paragraph}>{t.about.intro}</p>
-          {t.about.paragraphs.map(([lead, rest]) => (
-            <p key={lead} className={styles.paragraph}>
-              <b>{lead}</b> {rest}
-            </p>
-          ))}
+          <div className={styles.code_text}>
+            <p className={styles.paragraph}>{t.about.intro}</p>
+            {t.about.paragraphs.map(([lead, rest]) => (
+              <p key={lead} className={styles.paragraph}>
+                <b>{lead}</b> {rest}
+              </p>
+            ))}
+          </div>
         </section>
 
         <section className={styles.section}>
           <h2 className={styles.section_title}>{t.about.skillsHeading}</h2>
           <div className={styles.tags}>
             {t.about.skills.map((skill) => (
-              <span key={skill}>{skill}</span>
+              <span key={skill}>{`[${skill}]`}</span>
             ))}
           </div>
         </section>

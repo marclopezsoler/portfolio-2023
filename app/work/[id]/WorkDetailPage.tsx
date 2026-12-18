@@ -115,7 +115,7 @@ export default function WorkDetailPage({ params }: WorkDetailParams) {
               {highlights.map((highlight, index) => (
                 <li key={highlight} className={styles.highlight}>
                   <span className={styles.highlight_index}>
-                    {String(index + 1).padStart(2, "0")}
+                    {`[${String(index + 1).padStart(2, "0")}]`}
                   </span>
                   <span>{highlight}</span>
                 </li>
@@ -126,19 +126,21 @@ export default function WorkDetailPage({ params }: WorkDetailParams) {
 
         <section className={styles.section}>
           <h2 className={styles.section_title}>{t.detail.overview}</h2>
-          <p className={styles.paragraph}>{summary}</p>
-          {description.map((paragraph) => (
-            <p key={paragraph.slice(0, 32)} className={styles.paragraph}>
-              {paragraph}
-            </p>
-          ))}
+          <div className={styles.code_text}>
+            <p className={styles.paragraph}>{summary}</p>
+            {description.map((paragraph) => (
+              <p key={paragraph.slice(0, 32)} className={styles.paragraph}>
+                {paragraph}
+              </p>
+            ))}
+          </div>
         </section>
 
         <section className={styles.section}>
           <h2 className={styles.section_title}>{t.detail.stackHeading}</h2>
           <div className={styles.tags}>
             {work.stack.map((item) => (
-              <span key={item}>{item.toLowerCase()}</span>
+              <span key={item}>{`[${item.toLowerCase()}]`}</span>
             ))}
           </div>
         </section>
