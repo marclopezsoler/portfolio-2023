@@ -27,7 +27,7 @@ const AboutPage = () => {
       setScrollY(y);
     };
 
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
 
     return () => {
       window.removeEventListener("scroll", handleScroll);
@@ -44,23 +44,26 @@ const AboutPage = () => {
     window.scrollTo(0, 0);
   }, []);
 
-  const values = [
-    "and I'm an AI Product Engineer",
-    "and I'm a Cloud & Infrastructure Engineer",
-    "and I'm a Data Engineer",
-    "and I'm a Cross-Platform Mobile Engineer",
-    "and I'm a Frontend Engineer",
-  ];
-  let index = 0;
-
-  const change = () => {
-    document.getElementById("word").innerHTML = values[index];
-    index = ++index % values.length;
-    setTimeout(change, 5000);
-  };
-
   useEffect(() => {
+    const values = [
+      "and I'm a Product Engineer",
+      "and I build AI assistants",
+      "and I build web and mobile products",
+      "and I work across design and engineering",
+    ];
+    let index = 0;
+
+    const change = () => {
+      const element = document.getElementById("word");
+      if (element) {
+        element.innerHTML = values[index];
+      }
+      index = (index + 1) % values.length;
+    };
+
     change();
+    const interval = setInterval(change, 5000);
+    return () => clearInterval(interval);
   }, []);
 
   useEffect(() => {
@@ -95,10 +98,10 @@ const AboutPage = () => {
                 </h1>
                 <div className={styles.tag_container}>
                   <span className={styles.tag_sizer} aria-hidden="true">
-                    and I&apos;m a Cloud &amp; Infrastructure Engineer
+                    and I work across design and engineering
                   </span>
                   <p className={styles.tag} id="word">
-                    and I&apos;m an AI Product Engineer
+                    and I&apos;m a Product Engineer
                   </p>
                 </div>
               </div>
@@ -118,69 +121,72 @@ const AboutPage = () => {
             }}
           >
             <p style={styleBg}>
-              I build intelligent, production-grade systems end-to-end — from AI
-              orchestration and database architecture to cloud infrastructure
-              and mobile apps.<br></br>
-              <br></br>I design the environments, pipelines, and data layers
-              that make excellent software.
+              I build SaaS products, AI assistants and mobile apps, from the
+              interface to the backend and the infrastructure they run on.
+              <br></br>
+              <br></br>
+              Based in Barcelona, working in Spanish, Catalan and English.
             </p>
           </section>
           <section className={styles.third_section}>
             <div className={styles.about}>
               <h2>who am I?</h2>
               <p>
-                a multimedia graduate with a postgraduate in full stack web
-                technologies, currently working as a Full Stack Software
-                Engineer at Polaris Technologies — building SaaS platforms,
-                backend systems, and mobile apps.<br></br>
-                <br></br>
-                <b id={styles.time}>AI product engineering</b> is where I spend
-                most of my time. I design and build intelligent platforms from
-                scratch — architecting asynchronous LLM orchestration loops,
-                managing state transitions across AI agents, and programming
-                autonomous routines that power next-generation applications like
-                Verbalizapp and Nexen.
+                a multimedia graduate from CITM (UPC) with a postgraduate in
+                full-stack web technologies from UPC School. I currently work
+                as a Product Engineer at Polaris Technologies, where I am one
+                of the developers building NEXEN, an AI-powered customer
+                communications platform.
                 <br></br>
                 <br></br>
-                <b id={styles.time}>cloud & infrastructure</b> is the layer
-                beneath everything I ship. I containerize with Docker, architect
-                on GCP, manage secrets with Google Secret Manager, configure
-                Cloud Storage Buckets, and route traffic through Cloudflare. I
-                build the environment the application lives in.
+                <b id={styles.time}>applied AI</b> is a large part of my work.
+                I build AI assistants for customer service in chat and by
+                voice, a citizen assistant for the public sector with
+                retrieval-augmented generation and live-data tools, and the
+                assistant features inside NEXEN, with MCP tools, human
+                handoff and multilingual support. Outside work I research
+                RAG, embeddings and document search, including Catalan
+                embeddings.
                 <br></br>
                 <br></br>
-                <b id={styles.time}>backend & data engineering</b> covers the
-                complex system logic underneath. I model relational databases,
-                integrate real-time and bulk third-party data streams, design
-                custom OAuth architectures, and build advanced search mechanics
-                including semantic search with pgvector and Elasticsearch.
+                <b id={styles.time}>product engineering</b> means I work
+                across the whole product: web, mobile and desktop clients,
+                telephony and WebRTC, conversation flows, analytics and
+                internationalisation, with TypeScript, React, React Native,
+                Node.js and NestJS.
                 <br></br>
                 <br></br>
-                <b id={styles.time}>DevOps & release engineering</b> keeps
-                delivery fast and reliable. I manage CI/CD pipelines with GitHub
-                Actions and GitLab CI/CD, and provision self-hosted environment
-                runners on local hardware — meaning I understand automation at
-                the machine level, not just the config file.
+                <b id={styles.time}>backend and data</b> covers the systems
+                underneath: PostgreSQL with pgvector for semantic search,
+                Redis, multi-tenant data models, role-based access, payments
+                and integrations with third-party services.
                 <br></br>
                 <br></br>
-                <b id={styles.time}>cross-platform mobile</b> proves I can pivot
-                from deep backend architecture to client-facing experiences. I
-                engineered and shipped production React Native apps to both the
-                iOS App Store and Android Play Store, handling everything from
-                performance optimization to store deployment.
+                <b id={styles.time}>cloud and delivery</b> is Docker, Google
+                Cloud and CI/CD pipelines, with the environments, secrets and
+                release process each product needs.
+                <br></br>
+                <br></br>
+                <b id={styles.time}>design and multimedia</b> is where I
+                started. Before Polaris I worked in web design and
+                development and in HMI UX/UI testing for automotive. My
+                interactive exhibition neuragest, built with p5.js and AI,
+                won an award at the Setmana del Talent and was presented at
+                Integrated Systems Europe. I also maintain notiflow, an
+                open-source React notification library published on npm.
               </p>
             </div>
             <div className={styles.skills_parent}>
               <h2>skills</h2>
               <div className={styles.skills}>
-                <Skills title={"React & Next.js"} num="95%" />
+                <Skills title={"TypeScript, React & Next.js"} num="95%" />
                 <Skills title={"React Native"} num="90%" />
-                <Skills title={"LLM & AI Agents"} num="90%" />
-                <Skills title={"Node.js & REST APIs"} num="90%" />
+                <Skills title={"Node.js & NestJS"} num="90%" />
+                <Skills title={"LLM, RAG & AI Agents"} num="90%" />
                 <Skills title={"PostgreSQL & pgvector"} num="85%" />
-                <Skills title={"Docker & CI/CD Pipelines"} num="85%" />
-                <Skills title={"OAuth & Auth Systems"} num="80%" />
-                <Skills title={"GCP & Cloud Architecture"} num="75%" />
+                <Skills title={"Docker, GCP & CI/CD"} num="85%" />
+                <Skills title={"Product & UX/UI Design"} num="80%" />
+                <Skills title={"Telephony & WebRTC"} num="75%" />
               </div>
             </div>
             <div className={styles.tools}>

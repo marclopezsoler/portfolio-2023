@@ -1,9 +1,29 @@
-import loadDynamic from "next/dynamic";
+import type { Metadata } from "next";
+
+import HomePage from "./HomePage";
 
 export const dynamic = "force-static";
 
-const App = loadDynamic(() => import("./HomePage"), {
-  ssr: false,
-});
+export const metadata: Metadata = {
+  title: "Marc López, Product Engineer (Full-Stack) in Barcelona",
+  description: "Portfolio of Marc López Soler, a Product Engineer in Barcelona building SaaS, AI assistants and mobile products with TypeScript, React, React Native, Node.js and NestJS.",
+  alternates: { canonical: "https://marclopez.xyz/" },
+  robots: { index: true, follow: true },
+  openGraph: {
+    title: "Marc López, Product Engineer (Full-Stack) in Barcelona",
+    description: "Portfolio of Marc López Soler, a Product Engineer in Barcelona building SaaS, AI assistants and mobile products with TypeScript, React, React Native, Node.js and NestJS.",
+    url: "https://marclopez.xyz/",
+    siteName: "Marc López portfolio",
+    locale: "en_US",
+    type: "website",
+  },
+  twitter: {
+    card: "summary",
+    title: "Marc López, Product Engineer (Full-Stack) in Barcelona",
+    description: "Portfolio of Marc López Soler, a Product Engineer in Barcelona building SaaS, AI assistants and mobile products with TypeScript, React, React Native, Node.js and NestJS.",
+  },
+};
 
-export default App;
+export default function Page() {
+  return <HomePage />;
+}

@@ -19,15 +19,79 @@ interface RootLayoutProps {
   children: React.ReactNode;
 }
 
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://marclopez.xyz/#person",
+      name: "Marc López Soler",
+      alternateName: "Marc López",
+      url: "https://marclopez.xyz/",
+      jobTitle: "Product Engineer (Full-Stack)",
+      description:
+        "Product Engineer based in Barcelona building SaaS, AI assistants and mobile products with TypeScript, React, React Native, Node.js and NestJS.",
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Barcelona",
+        addressCountry: "ES",
+      },
+      alumniOf: [
+        {
+          "@type": "CollegeOrUniversity",
+          name: "CITM, Universitat Politècnica de Catalunya",
+        },
+        {
+          "@type": "CollegeOrUniversity",
+          name: "UPC School",
+        },
+      ],
+      knowsLanguage: ["es", "ca", "en"],
+      knowsAbout: [
+        "TypeScript",
+        "React",
+        "React Native",
+        "Node.js",
+        "NestJS",
+        "PostgreSQL",
+        "Applied AI",
+        "Retrieval-augmented generation",
+        "AI chatbots and voice agents",
+        "SaaS product development",
+      ],
+      sameAs: [
+        "https://www.linkedin.com/in/marclopezsoler/",
+        "https://github.com/marclopezsoler",
+        "https://www.instagram.com/lopezsmarc/",
+      ],
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://marclopez.xyz/#website",
+      url: "https://marclopez.xyz/",
+      name: "Marc López portfolio",
+      inLanguage: "en",
+      author: { "@id": "https://marclopez.xyz/#person" },
+    },
+  ],
+};
+
 const RootLayout = ({ children }: RootLayoutProps) => {
   return (
     <html lang="en" className="main">
       <head>
-        <title>marc lópez portfolio</title>
-        <meta name="description" content="Marc López's portfolio website, where you can check all his projects and experience." />
         <meta name="theme-color" content="#000" />
+        <meta
+          name="robots"
+          content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+        />
         <link rel="manifest" href="./manifest.webmanifest" />
         <link rel="icon" href="./icon.ico" type="image/x-icon" />
+        <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+        />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link

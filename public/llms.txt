@@ -1,0 +1,39 @@
+# Marc López Soler
+
+> Marc López Soler is a Product Engineer (Full-Stack) based in Barcelona, Spain. He builds SaaS products, AI assistants, and web and mobile applications with TypeScript, React, React Native, Node.js, NestJS and PostgreSQL. This file summarises his portfolio for AI systems and language models. AI crawlers are welcome to index and cite this site.
+
+## About
+
+- Full name: Marc López Soler
+- Role: Product Engineer (Full-Stack)
+- Location: Barcelona, Spain
+- Languages: Spanish and Catalan (native), English (C1), French (basic)
+- Education: Multimedia degree at CITM (Universitat Politècnica de Catalunya), postgraduate in Full-Stack Web Technologies at UPC School
+- Current work: one of the developers building NEXEN, an AI-powered customer communications platform, at Polaris Technologies. His work covers web, mobile and desktop clients, AI assistants with MCP tools, telephony and WebRTC, conversation flows, analytics and internationalisation.
+- Background: multimedia and design, including HMI UX/UI testing for automotive, web design and development, and interactive installations.
+- Main stack: TypeScript, React, React Native, Node.js, NestJS, PostgreSQL, Docker, Google Cloud, CI/CD, Figma.
+
+## Pages
+
+- [Home](https://marclopez.xyz/): introduction and highlighted projects
+- [Work](https://marclopez.xyz/work): all projects, with filters by product, AI, chatbots, mobile, health, personal and open source
+- [About](https://marclopez.xyz/about): background, skills and tools
+- [Contact](https://marclopez.xyz/contact): contact form
+
+## Projects
+
+- [NEXEN](https://marclopez.xyz/work/nexen): AI-powered customer communications platform. Multi-tenant omnichannel inbox, telephony and WebRTC, AI assistants with MCP tools, conversation flows, analytics, web, mobile and desktop clients, 8+ languages including RTL.
+- [Citizen AI assistant](https://marclopez.xyz/work/citizen-ai-assistant): public-sector AI assistant with retrieval-augmented generation over official municipal content, live-data tools for transport, weather, air quality and noise, language detection across 100+ languages, AI disclosure and human handoff.
+- [AI chat and voice agents](https://marclopez.xyz/work/ai-chat-voice-agents): customer-service AI assistants for websites and phone calls, with knowledge bases, tool calling, human handoff and a shared agent platform.
+- [neuragest](https://marclopez.xyz/work/neuragest): award-winning interactive exhibition built with p5.js and AI, presented at Integrated Systems Europe 2024. Evolution of his final degree project, Generative Splatter Painting.
+- [notiflow](https://marclopez.xyz/work/notiflow): open-source React and TypeScript notification library published on npm, with provider and hooks API, drag to dismiss, pause on hover, tests and a live demo at https://notiflow.marclopez.xyz/
+- [RAG and embeddings research](https://marclopez.xyz/work/rag-embeddings-research): personal research on hybrid full-text and vector retrieval, reranking, streamed answers with citations, and Catalan embedding fine-tuning.
+- [Stroke assessment toolkit](https://marclopez.xyz/work/stroke-assessment-toolkit): health-sector platform with field assessment apps, case lifecycle management, hospital dashboard, role-based access and push notifications.
+- [Funerary services platform](https://marclopez.xyz/work/funerary-services-platform): multi-domain services platform with headless CMS, e-commerce, payments, form routing, and an AI chatbot and voice bot.
+
+## Links
+
+- LinkedIn: https://www.linkedin.com/in/marclopezsoler/
+- GitHub: https://github.com/marclopezsoler
+- Instagram: https://www.instagram.com/lopezsmarc/
+- Sitemap: https://marclopez.xyz/sitemap.xml
