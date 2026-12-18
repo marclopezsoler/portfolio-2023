@@ -5,7 +5,8 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 
 import works from "../_data/data";
-import { projectText } from "../_data/i18n";
+import { localePath, projectText } from "../_data/i18n";
+import { trackEvent } from "../components/analytics";
 import { usePreferences } from "../components/LanguageThemeProvider";
 
 import styles from "@/public/styles/Minimal.module.scss";
@@ -88,7 +89,10 @@ const WorkPage = () => {
             {visibleWorks.map((work) => (
               <li key={work.id}>
                 <Link
-                  href={`/work/${work.id}`}
+                  href={localePath(lang, `/work/${work.id}`)}
+                  onClick={() =>
+                    trackEvent("project_click", { project_slug: work.id })
+                  }
                   className={styles.index_row}
                   title={`${projectText[work.id]?.[lang]?.title ?? work.title}: ${
                     projectText[work.id]?.[lang]?.subtitle ?? work.subtitle

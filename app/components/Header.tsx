@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-import { languages, Lang } from "../_data/i18n";
+import { languages, Lang, localePath } from "../_data/i18n";
 import { usePreferences } from "./LanguageThemeProvider";
 
 import styles from "@/public/styles/components/Header.module.scss";
@@ -59,9 +59,9 @@ export default function Header() {
   const shortPathLabel = pathname === "/" ? "~" : `~${pathname}`;
 
   const navItems = [
-    { href: "/work", label: t.nav.work },
-    { href: "/about", label: t.nav.about },
-    { href: "/contact", label: t.nav.contact },
+    { href: localePath(lang, "/work"), label: t.nav.work },
+    { href: localePath(lang, "/about"), label: t.nav.about },
+    { href: localePath(lang, "/contact"), label: t.nav.contact },
   ];
 
   /* Close the language menu on outside click or Escape. */
@@ -125,7 +125,7 @@ export default function Header() {
         <span className={`${styles.cross} ${styles.cross_br}`} />
       </div>
       <header className={styles.header}>
-        <Link href="/" className={styles.path} aria-label={t.header.homeLabel}>
+        <Link href={localePath(lang, "/")} className={styles.path} aria-label={t.header.homeLabel}>
           <span className={styles.path_full}>{pathLabel}</span>
           <span className={styles.path_short}>{shortPathLabel}</span>
         </Link>

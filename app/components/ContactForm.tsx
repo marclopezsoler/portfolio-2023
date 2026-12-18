@@ -2,6 +2,7 @@
 
 import React, { useCallback, useState } from "react";
 
+import { trackEvent } from "./analytics";
 import { usePreferences } from "./LanguageThemeProvider";
 import Toast, { ToastState } from "./Toast";
 
@@ -39,6 +40,7 @@ export default function ContactForm() {
       setName("");
       setEmail("");
       setMessage("");
+      trackEvent("contact_submit");
       setToast({ kind: "ok", message: t.contact.sent });
     } catch {
       setToast({ kind: "error", message: t.contact.networkError });

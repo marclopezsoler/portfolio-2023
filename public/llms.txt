@@ -20,6 +20,13 @@
 - [About](https://marclopez.xyz/about): background, skills and tools
 - [Contact](https://marclopez.xyz/contact): contact form
 
+## Localized pages
+
+The site is fully available in English (root), Spanish (/es) and Catalan (/ca), with the same projects under each locale.
+
+- Spanish: [Inicio](https://marclopez.xyz/es), [Proyectos](https://marclopez.xyz/es/work), [Sobre mí](https://marclopez.xyz/es/about), [Contacto](https://marclopez.xyz/es/contact)
+- Catalan: [Inici](https://marclopez.xyz/ca), [Projectes](https://marclopez.xyz/ca/work), [Sobre mi](https://marclopez.xyz/ca/about), [Contacte](https://marclopez.xyz/ca/contact)
+
 ## Projects
 
 - [NEXEN](https://marclopez.xyz/work/nexen): AI-powered customer communications platform. Multi-tenant omnichannel inbox, telephony and WebRTC, AI assistants with MCP tools, conversation flows, analytics, web, mobile and desktop clients, 8+ languages including RTL.

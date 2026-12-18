@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import { motion } from "framer-motion";
 
 import ContactForm from "../components/ContactForm";
+import { trackEvent } from "../components/analytics";
 import { usePreferences } from "../components/LanguageThemeProvider";
 
 import styles from "@/public/styles/Minimal.module.scss";
@@ -37,6 +38,7 @@ const ContactPage = () => {
             href="https://www.linkedin.com/in/marclopezsoler/"
             target="_blank"
             rel="noreferrer"
+            onClick={() => trackEvent("outbound_click", { destination: "linkedin" })}
           >
             linkedin
           </a>
@@ -44,6 +46,7 @@ const ContactPage = () => {
             href="https://github.com/marclopezsoler"
             target="_blank"
             rel="noreferrer"
+            onClick={() => trackEvent("outbound_click", { destination: "github" })}
           >
             github
           </a>
@@ -51,6 +54,7 @@ const ContactPage = () => {
             href="https://www.instagram.com/lopezsmarc/"
             target="_blank"
             rel="noreferrer"
+            onClick={() => trackEvent("outbound_click", { destination: "instagram" })}
           >
             instagram
           </a>

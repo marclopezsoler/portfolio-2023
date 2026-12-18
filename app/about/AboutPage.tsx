@@ -4,12 +4,14 @@ import { useEffect } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 
+import { localePath } from "../_data/i18n";
+import { trackEvent } from "../components/analytics";
 import { usePreferences } from "../components/LanguageThemeProvider";
 
 import styles from "@/public/styles/Minimal.module.scss";
 
 const AboutPage = () => {
-  const { t } = usePreferences();
+  const { lang, t } = usePreferences();
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -68,6 +70,7 @@ const AboutPage = () => {
             href="https://www.linkedin.com/in/marclopezsoler/"
             target="_blank"
             rel="noreferrer"
+            onClick={() => trackEvent("outbound_click", { destination: "linkedin" })}
           >
             {"linkedin ->"}
           </a>
@@ -75,13 +78,14 @@ const AboutPage = () => {
             href="https://github.com/marclopezsoler"
             target="_blank"
             rel="noreferrer"
+            onClick={() => trackEvent("outbound_click", { destination: "github" })}
           >
             {"github ->"}
           </a>
-          <a href="/assets/CV_MarcLopez.pdf" target="_blank">
+          <a href="/assets/CV_MarcLopez.pdf" target="_blank" onClick={() => trackEvent("cv_download")}>
             {"cv ->"}
           </a>
-          <Link href="/contact">{t.about.contactLink}</Link>
+          <Link href={localePath(lang, "/contact")}>{t.about.contactLink}</Link>
         </nav>
       </main>
     </motion.div>

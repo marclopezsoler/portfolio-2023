@@ -8,8 +8,17 @@ import {
   useMemo,
   useState,
 } from "react";
+import { usePathname, useRouter } from "next/navigation";
 
-import { Lang, ui, UiStrings } from "../_data/i18n";
+import {
+  Lang,
+  langFromPathname,
+  localePath,
+  stripLocale,
+  ui,
+  UiStrings,
+} from "../_data/i18n";
+import { trackEvent } from "./analytics";
 
 export type Theme = "dark" | "light";
 
@@ -33,29 +42,24 @@ export function usePreferences() {
   return useContext(PreferencesContext);
 }
 
-function isLang(value: string | null): value is Lang {
-  return value === "en" || value === "es" || value === "ca";
-}
-
 export default function LanguageThemeProvider({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  /* Server render and first client render are English + dark, which is
-     what crawlers index. Saved preferences apply right after mount; the
-     inline script in layout sets data-theme before paint to avoid a
-     flash of the wrong theme. */
-  const [lang, setLangState] = useState<Lang>("en");
+  /* The route is the source of truth for language: / is English,
+     /es Spanish, /ca Catalan. Deriving lang from the pathname makes
+     server rendering emit the localized copy directly, with no
+     English flash and correct content for crawlers. */
+  const pathname = usePathname() ?? "/";
+  const router = useRouter();
+  const lang = langFromPathname(pathname);
   const [theme, setThemeState] = useState<Theme>("dark");
 
   useEffect(() => {
+    document.documentElement.lang = lang;
     try {
-      const savedLang = window.localStorage.getItem("ml-lang");
-      if (isLang(savedLang)) {
-        setLangState(savedLang);
-        document.documentElement.lang = savedLang;
-      }
+      window.localStorage.setItem("ml-lang", lang);
       const savedTheme = window.localStorage.getItem("ml-theme");
       if (savedTheme === "light" || savedTheme === "dark") {
         setThemeState(savedTheme);
@@ -63,17 +67,21 @@ export default function LanguageThemeProvider({
     } catch {
       /* storage unavailable, keep defaults */
     }
-  }, []);
+  }, [lang]);
 
-  const setLang = useCallback((next: Lang) => {
-    setLangState(next);
-    document.documentElement.lang = next;
-    try {
-      window.localStorage.setItem("ml-lang", next);
-    } catch {
-      /* ignore */
-    }
-  }, []);
+  const setLang = useCallback(
+    (next: Lang) => {
+      if (next === lang) return;
+      trackEvent("language_switch", { language: next });
+      try {
+        window.localStorage.setItem("ml-lang", next);
+      } catch {
+        /* ignore */
+      }
+      router.push(localePath(next, stripLocale(pathname)));
+    },
+    [lang, pathname, router]
+  );
 
   const toggleTheme = useCallback(() => {
     setThemeState((current) => {
@@ -86,6 +94,7 @@ export default function LanguageThemeProvider({
       } catch {
         /* ignore */
       }
+      trackEvent("theme_switch", { theme: next });
       return next;
     });
   }, []);

@@ -84,7 +84,7 @@ const RootLayout = ({ children }: RootLayoutProps) => {
         <script
           dangerouslySetInnerHTML={{
             __html:
-              "try{var t=localStorage.getItem('ml-theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name=\"theme-color\"]');if(m)m.setAttribute('content',t==='light'?'#fff':'#000');}var l=localStorage.getItem('ml-lang');if(l==='es'||l==='ca'||l==='en')document.documentElement.lang=l;}catch(e){}",
+              "try{var t=localStorage.getItem('ml-theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name=\"theme-color\"]');if(m)m.setAttribute('content',t==='light'?'#fff':'#000');}var p=location.pathname;document.documentElement.lang=(p==='/es'||p.indexOf('/es/')===0)?'es':(p==='/ca'||p.indexOf('/ca/')===0)?'ca':'en';}catch(e){}",
           }}
         />
         <meta

@@ -5,7 +5,8 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 
 import works from "./_data/data";
-import { projectText } from "./_data/i18n";
+import { localePath, projectText } from "./_data/i18n";
+import { trackEvent } from "./components/analytics";
 import { usePreferences } from "./components/LanguageThemeProvider";
 
 import styles from "@/public/styles/Minimal.module.scss";
@@ -33,7 +34,7 @@ const HomePage = () => {
             {t.home.lede}
           </p>
           <div>
-            <Link href="/work" className={styles.text_link}>
+            <Link href={localePath(lang, "/work")} className={styles.text_link}>
               {t.home.viewWork}
             </Link>
             <span className={styles.block_cursor} aria-hidden="true" />
@@ -54,7 +55,13 @@ const HomePage = () => {
         </span>
         <nav className={styles.bottom_bar} aria-label={t.home.highlighted}>
           {featuredWorks.map((work, index) => (
-            <Link key={work.id} href={`/work/${work.id}`}>
+            <Link
+              key={work.id}
+              href={localePath(lang, `/work/${work.id}`)}
+              onClick={() =>
+                trackEvent("project_click", { project_slug: work.id })
+              }
+            >
               <span>{String(index + 1).padStart(2, "0")}</span>
               {(projectText[work.id]?.[lang]?.title ?? work.title).toLowerCase()}
             </Link>

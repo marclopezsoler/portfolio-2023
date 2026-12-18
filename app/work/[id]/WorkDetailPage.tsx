@@ -5,7 +5,8 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 
 import works from "@/app/_data/data";
-import { projectText } from "@/app/_data/i18n";
+import { localePath, projectScope, projectText } from "@/app/_data/i18n";
+import { trackEvent } from "@/app/components/analytics";
 import { usePreferences } from "@/app/components/LanguageThemeProvider";
 
 import styles from "@/public/styles/Minimal.module.scss";
@@ -29,7 +30,7 @@ export default function WorkDetailPage({ params }: WorkDetailParams) {
       <main className={styles.page}>
         <p className={styles.kicker}>{"// 404"}</p>
         <h1 className={styles.title}>{t.detail.notFound}</h1>
-        <Link href="/work" className={styles.text_link}>
+        <Link href={localePath(lang, "/work")} className={styles.text_link}>
           {t.detail.backToWork}
         </Link>
       </main>
@@ -54,7 +55,7 @@ export default function WorkDetailPage({ params }: WorkDetailParams) {
       transition={{ duration: 0.35 }}
     >
       <main className={styles.page}>
-        <Link href="/work" className={styles.back_link}>
+        <Link href={localePath(lang, "/work")} className={styles.back_link}>
           {t.detail.back}
         </Link>
         <div className={styles.split}>
@@ -82,6 +83,12 @@ export default function WorkDetailPage({ params }: WorkDetailParams) {
                 </div>
               ) : null}
               <div className={styles.meta_row}>
+                <span className={styles.meta_label}>{t.detail.scope}</span>
+                <p className={styles.meta_value}>
+                  {projectScope[work.id]?.[lang]}
+                </p>
+              </div>
+              <div className={styles.meta_row}>
                 <span className={styles.meta_label}>{t.detail.stack}</span>
                 <p className={styles.meta_value}>
                   {work.stack.join(" / ").toLowerCase()}
@@ -94,6 +101,9 @@ export default function WorkDetailPage({ params }: WorkDetailParams) {
                 target="_blank"
                 rel="noreferrer"
                 className={styles.text_link}
+                onClick={() =>
+                  trackEvent("outbound_click", { destination: work.id })
+                }
               >
                 {(text?.linkLabel ?? work.linkLabel ?? t.detail.openProject).toLowerCase()} {"->"}
               </a>
@@ -134,7 +144,12 @@ export default function WorkDetailPage({ params }: WorkDetailParams) {
         </section>
 
         <div className={styles.next_bar}>
-          <Link href={`/work/${nextWork.id}`}>
+          <Link
+            href={localePath(lang, `/work/${nextWork.id}`)}
+            onClick={() =>
+              trackEvent("project_click", { project_slug: nextWork.id })
+            }
+          >
             {t.detail.next}: {nextTitle.toLowerCase()} {"->"}
           </Link>
           <span>

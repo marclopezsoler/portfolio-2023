@@ -1,5 +1,24 @@
 export type Lang = "en" | "es" | "ca";
 
+/* Localized routes: English at the root, Spanish under /es, Catalan
+   under /ca. The route is the source of truth for language. */
+export function langFromPathname(pathname: string): Lang {
+  if (pathname === "/es" || pathname.startsWith("/es/")) return "es";
+  if (pathname === "/ca" || pathname.startsWith("/ca/")) return "ca";
+  return "en";
+}
+
+export function stripLocale(pathname: string): string {
+  const stripped = pathname.replace(/^\/(es|ca)(?=\/|$)/, "");
+  return stripped === "" ? "/" : stripped;
+}
+
+export function localePath(lang: Lang, path: string): string {
+  if (lang === "en") return path;
+  return path === "/" ? `/${lang}` : `/${lang}${path}`;
+}
+
+
 export const languages: Array<{ code: Lang; name: string }> = [
   { code: "en", name: "english" },
   { code: "es", name: "español" },
@@ -44,6 +63,7 @@ const en = {
     role: "role",
     context: "context",
     period: "period",
+    scope: "scope",
     stack: "stack",
     whatIBuilt: "what i built",
     overview: "// overview",
@@ -169,6 +189,7 @@ const es: UiStrings = {
     role: "rol",
     context: "contexto",
     period: "periodo",
+    scope: "alcance",
     stack: "stack",
     whatIBuilt: "lo que construí",
     overview: "// resumen",
@@ -292,6 +313,7 @@ const ca: UiStrings = {
     role: "rol",
     context: "context",
     period: "període",
+    scope: "abast",
     stack: "stack",
     whatIBuilt: "què vaig construir",
     overview: "// resum",
@@ -730,5 +752,123 @@ export const projectText: Record<string, Partial<Record<Lang, ProjectText>>> = {
         "Xatbot i bot de veu d'IA per a consultes de clients, amb traspàs a persones",
       ],
     },
+  },
+};
+
+/* Per-locale page metadata (titles/descriptions) for SSR wrappers. */
+export const pageMeta: Record<
+  Lang,
+  Record<"home" | "work" | "about" | "contact", { title: string; description: string }>
+> = {
+  en: {
+    home: {
+      title: "Marc López, Product Engineer (Full-Stack) in Barcelona",
+      description:
+        "Portfolio of Marc López Soler, a Product Engineer in Barcelona building SaaS, AI assistants and mobile products with TypeScript, React, React Native, Node.js and NestJS.",
+    },
+    work: {
+      title: "Work | Marc López portfolio",
+      description:
+        "Projects by Marc López Soler: NEXEN, citizen AI assistant, AI chat and voice agents, neuragest, notiflow, RAG and embeddings research, and health and services platforms.",
+    },
+    about: {
+      title: "About | Marc López portfolio",
+      description:
+        "About Marc López Soler, Product Engineer in Barcelona. Multimedia and design background, full-stack development, applied AI, chatbots and voice agents, SaaS and mobile products.",
+    },
+    contact: {
+      title: "Contact | Marc López portfolio",
+      description:
+        "Contact Marc López Soler, Product Engineer (Full-Stack) based in Barcelona.",
+    },
+  },
+  es: {
+    home: {
+      title: "Marc López, ingeniero de producto (full-stack) en Barcelona",
+      description:
+        "Portfolio de Marc López Soler, ingeniero de producto en Barcelona. Construye SaaS, asistentes de IA y productos móviles con TypeScript, React, React Native, Node.js y NestJS.",
+    },
+    work: {
+      title: "Proyectos | Portfolio de Marc López",
+      description:
+        "Proyectos de Marc López Soler: NEXEN, asistente ciudadano de IA, agentes de IA de chat y voz, neuragest, notiflow, investigación en RAG y embeddings, y plataformas de salud y servicios.",
+    },
+    about: {
+      title: "Sobre mí | Portfolio de Marc López",
+      description:
+        "Sobre Marc López Soler, ingeniero de producto en Barcelona. Fondo multimedia y de diseño, desarrollo full-stack, IA aplicada, chatbots y agentes de voz, SaaS y productos móviles.",
+    },
+    contact: {
+      title: "Contacto | Portfolio de Marc López",
+      description:
+        "Contacta con Marc López Soler, ingeniero de producto (full-stack) en Barcelona.",
+    },
+  },
+  ca: {
+    home: {
+      title: "Marc López, enginyer de producte (full-stack) a Barcelona",
+      description:
+        "Portafoli de Marc López Soler, enginyer de producte a Barcelona. Construeix SaaS, assistents d'IA i productes mòbils amb TypeScript, React, React Native, Node.js i NestJS.",
+    },
+    work: {
+      title: "Projectes | Portafoli de Marc López",
+      description:
+        "Projectes de Marc López Soler: NEXEN, assistent ciutadà d'IA, agents d'IA de xat i veu, neuragest, notiflow, investigació en RAG i embeddings, i plataformes de salut i serveis.",
+    },
+    about: {
+      title: "Sobre mi | Portafoli de Marc López",
+      description:
+        "Sobre Marc López Soler, enginyer de producte a Barcelona. Fons multimèdia i de disseny, desenvolupament full-stack, IA aplicada, xatbots i agents de veu, SaaS i productes mòbils.",
+    },
+    contact: {
+      title: "Contacte | Portafoli de Marc López",
+      description:
+        "Contacta amb Marc López Soler, enginyer de producte (full-stack) a Barcelona.",
+    },
+  },
+};
+
+/* Factual scope/proof line per project, derived only from the existing
+   project copy above. No invented metrics. */
+export const projectScope: Record<string, Record<Lang, string>> = {
+  nexen: {
+    en: "web + mobile + desktop / 8+ languages incl. RTL / telephony + WebRTC / MCP tools",
+    es: "web + móvil + escritorio / 8+ idiomas incl. RTL / telefonía + WebRTC / herramientas MCP",
+    ca: "web + mòbil + escriptori / 8+ idiomes incl. RTL / telefonia + WebRTC / eines MCP",
+  },
+  "citizen-ai-assistant": {
+    en: "100+ language detection / weekly incremental crawler / live transport, weather, air quality and noise tools",
+    es: "detección de 100+ idiomas / crawler incremental semanal / datos en vivo de transporte, tiempo, aire y ruido",
+    ca: "detecció de 100+ idiomes / crawler incremental setmanal / dades en viu de transport, temps, aire i soroll",
+  },
+  "ai-chat-voice-agents": {
+    en: "chat + voice channels / per-company knowledge bases / tool calling / human handoff",
+    es: "canales de chat + voz / bases de conocimiento por empresa / tool calling / traspaso a humanos",
+    ca: "canals de xat + veu / bases de coneixement per empresa / tool calling / traspàs a humans",
+  },
+  neuragest: {
+    en: "presented at ISE 2024 / Award for Development, Clúster Audiovisual de Catalunya",
+    es: "presentado en ISE 2024 / premio al desarrollo, Clúster Audiovisual de Catalunya",
+    ca: "presentat a ISE 2024 / premi al desenvolupament, Clúster Audiovisual de Catalunya",
+  },
+  notiflow: {
+    en: "published on npm / provider + hooks API / tests, demo and docs",
+    es: "publicado en npm / API de provider + hooks / tests, demo y documentación",
+    ca: "publicat a npm / API de provider + hooks / tests, demo i documentació",
+  },
+  "rag-embeddings-research": {
+    en: "hybrid full-text + vector retrieval / reranking / streamed answers with citations / Catalan embeddings",
+    es: "recuperación híbrida texto + vectores / reranking / respuestas en streaming con citas / embeddings en catalán",
+    ca: "recuperació híbrida text + vectors / reranking / respostes en streaming amb cites / embeddings en català",
+  },
+  "stroke-assessment-toolkit": {
+    en: "field assessment apps + hospital dashboard / case lifecycle / role-based access / push notifications",
+    es: "apps de evaluación en campo + panel hospitalario / ciclo de vida de casos / acceso por roles / notificaciones push",
+    ca: "apps d'avaluació al camp + panell hospitalari / cicle de vida de casos / accés per rols / notificacions push",
+  },
+  "funerary-services-platform": {
+    en: "multiple branded domains, one codebase / headless CMS / e-commerce + card payments / AI chatbot + voice bot",
+    es: "varios dominios de marca, un codebase / CMS headless / e-commerce + pago con tarjeta / chatbot y voice bot de IA",
+    ca: "diversos dominis de marca, un codebase / CMS headless / e-commerce + pagament amb targeta / xatbot i voice bot d'IA",
   },
 };
