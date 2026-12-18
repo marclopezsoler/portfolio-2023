@@ -4,6 +4,7 @@ import Script from "next/script";
 
 import { isMobile } from "react-device-detect";
 
+import CommandPalette from "./components/CommandPalette";
 import Cursor from "./components/Cursor";
 import Footer from "./components/Footer";
 import Header from "./components/Header";
@@ -126,6 +127,7 @@ const RootLayout = ({ children }: RootLayoutProps) => {
             <div className="frame_matte frame_matte_left" aria-hidden="true" />
             <div className="frame_matte frame_matte_right" aria-hidden="true" />
             <Header />
+            <CommandPalette />
             {isMobile ? <Popup /> : <Cursor />}
             <div className="main">{children}</div>
             <Footer />

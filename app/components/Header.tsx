@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 import { languages, Lang, localePath } from "../_data/i18n";
+import { OPEN_PALETTE_EVENT } from "./CommandPalette";
 import { usePreferences } from "./LanguageThemeProvider";
 
 import styles from "@/public/styles/components/Header.module.scss";
@@ -147,6 +148,17 @@ export default function Header() {
             })}
           </nav>
           <div className={styles.controls}>
+            <button
+              type="button"
+              className={`${styles.control_button} ${styles.palette_button}`}
+              aria-label={t.palette.openPalette}
+              title={t.palette.openPalette}
+              onClick={() =>
+                window.dispatchEvent(new Event(OPEN_PALETTE_EVENT))
+              }
+            >
+              [{t.palette.hint}]
+            </button>
             <div className={styles.selector} ref={selectorRef}>
               <button
                 type="button"

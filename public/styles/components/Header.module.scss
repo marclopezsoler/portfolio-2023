@@ -209,3 +209,9 @@
   .nav { gap: 0.85rem; }
   .controls { gap: 0.7rem; }
 }
+
+.palette_button {
+  color: var(--fg-35);
+  font-size: 0.78em;
+  &:hover { color: var(--fg); }
+}
