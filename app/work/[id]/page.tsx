@@ -39,9 +39,11 @@ export function generateMetadata({ params }: PageProps): Metadata {
       siteName: "Marc López portfolio",
       locale: "en_US",
       type: "article",
+      images: [{ url: "https://marclopez.xyz/og.svg", width: 1200, height: 630, alt: "Marc López, Product Engineer (Full-Stack) in Barcelona" }],
     },
     twitter: {
-      card: "summary",
+      card: "summary_large_image",
+      images: ["https://marclopez.xyz/og.svg"],
       title,
       description: work.summary,
     },

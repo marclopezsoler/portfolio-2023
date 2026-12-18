@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect } from "react";
-import { Helmet } from "react-helmet";
 import Link from "next/link";
 import { motion } from "framer-motion";
 
@@ -38,7 +37,6 @@ const AboutPage = () => {
       exit={{ opacity: 0 }}
       transition={{ duration: 0.35 }}
     >
-      <Helmet title="about | marc lópez portfolio" />
       <main className={styles.page}>
         <div className={styles.split}>
           <header>

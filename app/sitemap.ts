@@ -7,7 +7,7 @@ export const dynamic = "force-static";
 const baseUrl = "https://marclopez.xyz";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date();
+  const lastModified = new Date("2026-12-18");
 
   const staticRoutes: MetadataRoute.Sitemap = [
     { url: `${baseUrl}/`, lastModified, changeFrequency: "monthly", priority: 1 },

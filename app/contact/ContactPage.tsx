@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect } from "react";
-import { Helmet } from "react-helmet";
 import { motion } from "framer-motion";
 
 import ContactForm from "../components/ContactForm";
@@ -20,7 +19,6 @@ const ContactPage = () => {
       exit={{ opacity: 0 }}
       transition={{ duration: 0.35 }}
     >
-      <Helmet title="contact | marc lópez portfolio" />
       <main className={styles.page}>
         <div className={styles.split}>
           <header>

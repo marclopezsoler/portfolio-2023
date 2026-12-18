@@ -42,7 +42,10 @@ const structuredData = {
           name: "UPC School",
         },
       ],
-      knowsLanguage: ["es", "ca", "en"],
+      knowsLanguage: ["es", "ca", "en", "fr"],
+      image: "https://marclopez.xyz/icon.svg",
+      email: "marcls.arbucies@gmail.com",
+      worksFor: { "@type": "Organization", name: "Polaris Technologies" },
       knowsAbout: [
         "TypeScript",
         "React",
@@ -81,7 +84,7 @@ const RootLayout = ({ children }: RootLayoutProps) => {
           name="robots"
           content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
         />
-        <link rel="manifest" href="./manifest.webmanifest" />
+        <link rel="manifest" href="/manifest.webmanifest" />
         <link rel="icon" href="/icon.svg" type="image/svg+xml" />
         <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
         <script

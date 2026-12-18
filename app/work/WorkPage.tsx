@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { Helmet } from "react-helmet";
 import Link from "next/link";
 import { motion } from "framer-motion";
 
@@ -44,7 +43,6 @@ const WorkPage = () => {
       exit={{ opacity: 0 }}
       transition={{ duration: 0.35 }}
     >
-      <Helmet title="work | marc lópez portfolio" />
       <main className={styles.page}>
         <div className={styles.work_grid}>
           <header>

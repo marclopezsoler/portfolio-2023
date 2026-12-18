@@ -16,7 +16,7 @@
 ## Pages
 
 - [Home](https://marclopez.xyz/): introduction and highlighted projects
-- [Work](https://marclopez.xyz/work): all projects, with filters by product, AI, chatbots, mobile, health, personal and open source
+- [Work](https://marclopez.xyz/work): all projects, with filters by product, AI, chatbots and mobile
 - [About](https://marclopez.xyz/about): background, skills and tools
 - [Contact](https://marclopez.xyz/contact): contact form
 
@@ -36,4 +36,6 @@
 - LinkedIn: https://www.linkedin.com/in/marclopezsoler/
 - GitHub: https://github.com/marclopezsoler
 - Instagram: https://www.instagram.com/lopezsmarc/
+- CV: https://marclopez.xyz/assets/CV_MarcLopez.pdf
+- Email: marcls.arbucies@gmail.com
 - Sitemap: https://marclopez.xyz/sitemap.xml

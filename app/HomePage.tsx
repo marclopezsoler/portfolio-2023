@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect } from "react";
-import { Helmet } from "react-helmet";
 import Link from "next/link";
 import { motion } from "framer-motion";
 
@@ -23,7 +22,6 @@ const HomePage = () => {
       exit={{ opacity: 0 }}
       transition={{ duration: 0.35 }}
     >
-      <Helmet title="marc lópez portfolio" />
       <main className={styles.page}>
         <section className={styles.hero}>
           <p className={styles.kicker}>{"// product engineer"}</p>

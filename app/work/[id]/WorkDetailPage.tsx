@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect } from "react";
-import { Helmet } from "react-helmet";
 import Link from "next/link";
 import { motion } from "framer-motion";
 
@@ -43,7 +42,6 @@ export default function WorkDetailPage({ params }: WorkDetailParams) {
       exit={{ opacity: 0 }}
       transition={{ duration: 0.35 }}
     >
-      <Helmet title={`${work.title} | marc lópez portfolio`} />
       <main className={styles.page}>
         <Link href="/work" className={styles.back_link}>
           {"<- work"}
