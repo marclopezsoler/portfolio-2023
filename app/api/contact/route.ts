@@ -58,7 +58,10 @@ export async function POST(req: NextRequest) {
         "api-key": apiKey,
       },
       body: JSON.stringify({
-        sender: { name: "Portfolio Contact", email: contactEmail },
+        sender: {
+          name: "Marc López",
+          email: process.env.CONTACT_SENDER_EMAIL || "contact@marclopez.xyz",
+        },
         to: [{ email: contactEmail }],
         replyTo: { email: email.trim(), name: name.trim() },
         subject: `New contact from ${name.trim()}`,
