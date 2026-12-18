@@ -6,7 +6,7 @@
  * dark/light only, a stored ml-theme=metal falls back to dark, and
  * the shader component is never mounted. Preview without enabling:
  * add ?theme=metal to any URL (session only, never persisted). */
-export const METAL_THEME_ENABLED = true;
+export const METAL_THEME_ENABLED = false;
 
 export type Theme = "dark" | "light" | "metal";
 
