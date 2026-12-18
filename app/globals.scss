@@ -17,7 +17,7 @@ html[data-theme="dark"] {
   --fg-35: rgba(255, 255, 255, 0.35);
   --hairline: rgba(255, 255, 255, 0.18);
   --dot: rgba(255, 255, 255, 0.13);
-  --header-bg: rgba(0, 0, 0, 0.88);
+  --header-bg: var(--bg);
   color-scheme: dark;
 }
 
@@ -35,7 +35,7 @@ html[data-theme="light"] {
   --fg-35: rgba(0, 0, 0, 0.35);
   --hairline: rgba(0, 0, 0, 0.18);
   --dot: rgba(0, 0, 0, 0.13);
-  --header-bg: rgba(255, 255, 255, 0.88);
+  --header-bg: var(--bg);
   color-scheme: light;
 }
 
@@ -91,12 +91,17 @@ html {
   position: relative;
 }
 
-/* hairline frame inset from the viewport edges */
+/* Hairline frame inset from the viewport edges. The box-shadow spread
+   paints an opaque matte in the theme background over the strips between
+   the frame and the viewport edges, so scrolling content is hidden behind
+   the frame instead of showing through. Sits above page content (z 60),
+   below crosshairs (61), header/dropdown (70/80), toast and cursor. */
 .content::before {
   content: "";
   position: fixed;
   inset: 14px;
   border: 1px solid var(--hairline);
+  box-shadow: 0 0 0 14px var(--bg);
   pointer-events: none;
   z-index: 60;
 }
@@ -108,6 +113,7 @@ html {
 @media (max-width: 900px) {
   .content::before {
     inset: 8px;
+    box-shadow: 0 0 0 8px var(--bg);
   }
 }
 

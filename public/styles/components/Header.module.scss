@@ -11,8 +11,7 @@
   justify-content: space-between;
   gap: 1.5rem;
   padding: 1.1rem clamp(1.25rem, 4vw, 3rem);
-  background: var(--header-bg);
-  backdrop-filter: blur(6px);
+  background: var(--header-bg); /* solid theme bg: no text shows through */
   border-bottom: 1px solid var(--hairline);
   font-family: $font-mono;
   font-size: 0.9rem;
