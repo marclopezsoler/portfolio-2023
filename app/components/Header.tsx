@@ -7,7 +7,6 @@ import { usePathname } from "next/navigation";
 import { languages, Lang, localePath } from "../_data/i18n";
 import { OPEN_PALETTE_EVENT } from "./CommandPalette";
 import { usePreferences } from "./LanguageThemeProvider";
-import { METAL_THEME_ENABLED } from "./theme";
 
 import styles from "@/public/styles/components/Header.module.scss";
 
@@ -44,25 +43,6 @@ function MoonIcon() {
       focusable="false"
     >
       <path d="M20.4 13.2A8.8 8.8 0 1 1 10.8 3.6a7.4 7.4 0 1 0 9.6 9.6Z" />
-    </svg>
-  );
-}
-
-function HexIcon() {
-  return (
-    <svg
-      className={styles.theme_icon}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.6"
-      strokeLinecap="square"
-      strokeLinejoin="miter"
-      aria-hidden="true"
-      focusable="false"
-    >
-      <path d="M12 2.8 20 7.4v9.2L12 21.2 4 16.6V7.4Z" />
-      <path d="M12 8.2 15.4 10.1v3.8L12 15.8 8.6 13.9v-3.8Z" />
     </svg>
   );
 }
@@ -222,29 +202,16 @@ export default function Header() {
             <button
               type="button"
               className={`${styles.control_button} ${styles.theme_button}`}
+              aria-pressed={theme === "light"}
               aria-label={
-                theme === "dark"
-                  ? t.header.themeToLight
-                  : theme === "light" && METAL_THEME_ENABLED
-                    ? t.header.themeToMetal
-                    : t.header.themeToDark
+                theme === "dark" ? t.header.themeToLight : t.header.themeToDark
               }
               title={
-                theme === "dark"
-                  ? t.header.themeToLight
-                  : theme === "light" && METAL_THEME_ENABLED
-                    ? t.header.themeToMetal
-                    : t.header.themeToDark
+                theme === "dark" ? t.header.themeToLight : t.header.themeToDark
               }
               onClick={toggleTheme}
             >
-              {theme === "dark" ? (
-                <SunIcon />
-              ) : theme === "light" && METAL_THEME_ENABLED ? (
-                <HexIcon />
-              ) : (
-                <MoonIcon />
-              )}
+              {theme === "dark" ? <SunIcon /> : <MoonIcon />}
             </button>
           </div>
         </div>

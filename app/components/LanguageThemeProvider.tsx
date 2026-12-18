@@ -19,15 +19,8 @@ import {
   UiStrings,
 } from "../_data/i18n";
 import { trackEvent } from "./analytics";
-import {
-  isTheme,
-  nextTheme,
-  normalizeTheme,
-  themeColor,
-  Theme,
-} from "./theme";
 
-export type { Theme };
+export type Theme = "dark" | "light";
 
 interface Preferences {
   lang: Lang;
@@ -67,16 +60,10 @@ export default function LanguageThemeProvider({
     document.documentElement.lang = lang;
     try {
       window.localStorage.setItem("ml-lang", lang);
-      /* ?theme=metal previews the metal theme for this session only,
-         even while METAL_THEME_ENABLED is false; never persisted. */
-      const preview = new URLSearchParams(window.location.search).get(
-        "theme"
-      );
-      const applied = isTheme(preview)
-        ? preview
-        : normalizeTheme(window.localStorage.getItem("ml-theme"));
-      setThemeState(applied);
-      document.documentElement.dataset.theme = applied;
+      const savedTheme = window.localStorage.getItem("ml-theme");
+      if (savedTheme === "light" || savedTheme === "dark") {
+        setThemeState(savedTheme);
+      }
     } catch {
       /* storage unavailable, keep defaults */
     }
@@ -98,10 +85,10 @@ export default function LanguageThemeProvider({
 
   const toggleTheme = useCallback(() => {
     setThemeState((current) => {
-      const next = nextTheme(current);
+      const next: Theme = current === "dark" ? "light" : "dark";
       document.documentElement.dataset.theme = next;
       const meta = document.querySelector('meta[name="theme-color"]');
-      if (meta) meta.setAttribute("content", themeColor(next));
+      if (meta) meta.setAttribute("content", next === "light" ? "#fff" : "#000");
       try {
         window.localStorage.setItem("ml-theme", next);
       } catch {

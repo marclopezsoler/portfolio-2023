@@ -9,8 +9,6 @@ import Cursor from "./components/Cursor";
 import Footer from "./components/Footer";
 import Header from "./components/Header";
 import LanguageThemeProvider from "./components/LanguageThemeProvider";
-import GlossBackground from "./components/GlossBackground";
-import { METAL_THEME_ENABLED } from "./components/theme";
 import Popup from "./components/Popup";
 
 import "./globals.scss";
@@ -86,7 +84,8 @@ const RootLayout = ({ children }: RootLayoutProps) => {
         <meta name="theme-color" content="#000" />
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{var q=new URLSearchParams(location.search).get('theme');var t=(q==='dark'||q==='light'||q==='metal')?q:localStorage.getItem('ml-theme');if(t==='metal'&&!${METAL_THEME_ENABLED}&&q!=='metal')t='dark';if(t==='light'||t==='dark'||t==='metal'){document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='light'?'#fff':t==='metal'?'#0b0b10':'#000');}var p=location.pathname;document.documentElement.lang=(p==='/es'||p.indexOf('/es/')===0)?'es':(p==='/ca'||p.indexOf('/ca/')===0)?'ca':'en';}catch(e){}`,
+            __html:
+              "try{var t=localStorage.getItem('ml-theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name=\"theme-color\"]');if(m)m.setAttribute('content',t==='light'?'#fff':'#000');}var p=location.pathname;document.documentElement.lang=(p==='/es'||p.indexOf('/es/')===0)?'es':(p==='/ca'||p.indexOf('/ca/')===0)?'ca':'en';}catch(e){}",
           }}
         />
         <meta
@@ -127,7 +126,6 @@ const RootLayout = ({ children }: RootLayoutProps) => {
             <div className="frame_matte frame_matte_bottom" aria-hidden="true" />
             <div className="frame_matte frame_matte_left" aria-hidden="true" />
             <div className="frame_matte frame_matte_right" aria-hidden="true" />
-            <GlossBackground />
             <Header />
             <CommandPalette />
             {isMobile ? <Popup /> : <Cursor />}
