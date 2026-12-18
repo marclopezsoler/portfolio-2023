@@ -161,52 +161,69 @@ html {
   outline-offset: 3px;
 }
 
-/* Metal theme: dark steel tokens over the WebGL shader background
-   (MetalBackground.tsx). --bg stays a solid dark steel so panels,
-   dropdowns, palette and inverted hover text remain readable;
-   the shader only shows as the page background. */
+/* Gloss theme (theme value "metal"): near-black ambience, deep
+   violet + graphite liquid-glass surfaces. Shading is layered:
+   a specular radial highlight positioned by the pointer vars
+   --mx/--my (background-attachment: fixed keeps one consistent
+   light across elements), a curved top sheen, deep base tones,
+   inset top highlight / bottom shade, a fresnel-like rim via
+   border + inset shadows, and a soft cast shadow that shifts
+   with --lx/--ly. Soft and dark by design, no straight bands. */
 html[data-theme="metal"] {
-  --bg: #101315;
-  --fg: #f4f7f9;
-  --fg-90: rgba(244, 247, 249, 0.92);
-  --fg-88: rgba(244, 247, 249, 0.9);
-  --fg-85: rgba(244, 247, 249, 0.87);
-  --fg-82: rgba(244, 247, 249, 0.84);
-  --fg-75: rgba(244, 247, 249, 0.78);
-  --fg-65: rgba(244, 247, 249, 0.68);
-  --fg-55: rgba(244, 247, 249, 0.58);
-  --fg-40: rgba(244, 247, 249, 0.44);
-  --fg-35: rgba(244, 247, 249, 0.38);
-  --hairline: rgba(220, 230, 238, 0.32);
-  --dot: rgba(230, 238, 245, 0.1);
-  --header-bg: rgba(16, 19, 21, 0.66);
+  --bg: #12101c;
+  --fg: #f6f3ff;
+  --fg-90: rgba(246, 243, 255, 0.92);
+  --fg-88: rgba(246, 243, 255, 0.9);
+  --fg-85: rgba(246, 243, 255, 0.87);
+  --fg-82: rgba(246, 243, 255, 0.84);
+  --fg-75: rgba(238, 232, 255, 0.78);
+  --fg-65: rgba(232, 224, 255, 0.68);
+  --fg-55: rgba(226, 216, 255, 0.58);
+  --fg-40: rgba(220, 208, 255, 0.44);
+  --fg-35: rgba(216, 204, 255, 0.38);
+  --hairline: rgba(196, 178, 255, 0.24);
+  --dot: rgba(205, 190, 255, 0.09);
+  --header-bg: rgba(14, 12, 22, 0.72);
+  --mx: 50%;
+  --my: 38%;
+  --lx: 0;
+  --ly: 0;
+  --gloss-violet:
+    radial-gradient(60rem 34rem at var(--mx) var(--my), rgba(255, 255, 255, 0.20), rgba(255, 255, 255, 0) 46%),
+    radial-gradient(120% 190% at 50% -55%, rgba(255, 255, 255, 0.26), rgba(255, 255, 255, 0) 52%),
+    linear-gradient(178deg, #4b3884 0%, #33245f 46%, #211741 78%, #2c1e55 100%);
+  --gloss-graphite:
+    radial-gradient(60rem 34rem at var(--mx) var(--my), rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0) 46%),
+    radial-gradient(120% 190% at 50% -55%, rgba(255, 255, 255, 0.20), rgba(255, 255, 255, 0) 52%),
+    linear-gradient(178deg, #3c3a48 0%, #26242f 48%, #17161f 80%, #22202c 100%);
+  --gloss-shadow:
+    calc(var(--lx) * -7px) calc(14px + var(--ly) * -5px) 28px rgba(2, 0, 10, 0.55),
+    inset 0 1px 1px rgba(255, 255, 255, 0.45),
+    inset 0 -10px 18px rgba(8, 2, 26, 0.55),
+    inset 1px 0 2px rgba(255, 255, 255, 0.14),
+    inset -1px 0 2px rgba(255, 255, 255, 0.08);
+  --gloss-rim: rgba(230, 220, 255, 0.38);
   color-scheme: dark;
-  background-color: #14171a;
+  background-color: #0b0b10;
 }
 
-.metal_background {
+.gloss_background {
   position: fixed;
   inset: 0;
-  width: 100%;
-  height: 100%;
   z-index: 0;
   pointer-events: none;
-  /* static steel fallback if WebGL is unavailable */
-  background: linear-gradient(
-    135deg,
-    #3a3f44 0%,
-    #14171a 45%,
-    #454c52 70%,
-    #1a1e22 100%
-  );
+  background:
+    radial-gradient(70rem 46rem at var(--mx) var(--my), rgba(124, 92, 220, 0.20), rgba(124, 92, 220, 0) 58%),
+    radial-gradient(90rem 60rem at 85% 110%, rgba(70, 50, 140, 0.16), rgba(70, 50, 140, 0) 60%),
+    linear-gradient(165deg, #101018 0%, #0b0b10 52%, #0e0c16 100%);
 }
 
 html[data-theme="metal"] body {
-  background-color: #14171a;
+  background-color: #0b0b10;
   background-image: none;
 }
 
-/* dotted grid above the shader, content above both */
+/* faint dotted grid above the glow, content above both */
 html[data-theme="metal"] .content::after {
   content: "";
   position: fixed;
@@ -223,25 +240,27 @@ html[data-theme="metal"] footer {
   z-index: 1;
 }
 
-/* metallic gradient frame */
+/* rounded gloss rim frame */
 html[data-theme="metal"] .content::before {
-  border: 1px solid;
-  border-image: linear-gradient(
-      135deg,
-      #8b959d,
-      #2c3237 40%,
-      #c7d0d7 60%,
-      #3a4147
-    )
-    1;
+  border: 1px solid var(--gloss-rim);
+  border-radius: 26px;
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.28),
+    inset 0 -12px 24px rgba(10, 4, 30, 0.45),
+    0 18px 44px rgba(2, 0, 10, 0.5);
 }
 
-/* matte bars become brushed steel instead of flat black */
 html[data-theme="metal"] .frame_matte {
-  background: linear-gradient(180deg, #23282d, #14171a 55%, #2b3137);
+  background: #0b0b10;
 }
 
 html[data-theme="metal"] header {
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(10px) saturate(1.25);
+  -webkit-backdrop-filter: blur(10px) saturate(1.25);
+}
+
+html[data-theme="metal"] ::selection {
+  color: #17102e;
+  background: #c9b8ff;
+  -webkit-text-fill-color: #17102e;
 }
