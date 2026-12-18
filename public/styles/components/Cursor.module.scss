@@ -1,15 +1,17 @@
-/* Pixel arrow cursor. The outer element only carries the position
-   (transform set from JS on every frame, no transition), with the arrow
-   tip at the pointer coordinates. The inner arrow carries hover/click
-   transforms with transform-origin at the tip, so scaling never moves
-   the hotspot. White fill + black outline pixels keep it visible on
-   both themes without mix-blend-mode. */
+/* Chunky pixel cursors for every state. The outer element only
+   carries position (transform from JS, no transition). The offset
+   element aligns each variant's hotspot to the pointer (arrow tip
+   at 0,0; other variants centered). The inner element carries
+   hover/click transforms, so scaling never moves the hotspot.
+   White fill + black outline blocks stay visible on both themes
+   without mix-blend-mode. One block is about 2.6px on the arrow, so the
+   diagonal is a straight staircase of big square steps. */
 .cursor {
   position: fixed;
   top: 0;
   left: 0;
-  width: 17px;
-  height: 25px;
+  width: 21px;
+  height: 32px;
   pointer-events: none;
   will-change: transform;
   z-index: 999999;
@@ -17,19 +19,96 @@
   transition: opacity 0.12s linear;
 }
 
-.cursor_arrow {
+.cursor_offset {
   display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.cursor_inner {
+  display: block;
+  position: relative;
   width: 100%;
   height: 100%;
   transform-origin: 0 0;
-  transition: transform 0.12s steps(2, end);
+  transition: transform 0.1s steps(2, end);
 }
 
-.cursor_arrow svg {
-  display: block;
-  width: 100%;
-  height: 100%;
+.shape {
+  display: none;
+  position: absolute;
+  top: 0;
+  left: 0;
   image-rendering: pixelated;
+}
+
+.shape_arrow {
+  width: 21px;
+  height: 32px;
+}
+
+.shape_text {
+  width: 15px;
+  height: 33px;
+}
+
+.shape_notAllowed {
+  width: 21px;
+  height: 21px;
+}
+
+.shape_grab {
+  width: 24px;
+  height: 30px;
+}
+
+.shape_grabbing {
+  width: 24px;
+  height: 24px;
+}
+
+.shape_wait {
+  width: 21px;
+  height: 27px;
+}
+
+.variant_arrow .shape_arrow,
+.variant_text .shape_text,
+.variant_notAllowed .shape_notAllowed,
+.variant_grab .shape_grab,
+.variant_grabbing .shape_grabbing,
+.variant_wait .shape_wait {
+  display: block;
+}
+
+/* Centered variants: offset by half their size so the hotspot is
+   the middle of the shape, and scale around that center. */
+.variant_text .cursor_offset {
+  transform: translate(-7.5px, -16.5px);
+}
+
+.variant_notAllowed .cursor_offset {
+  transform: translate(-10.5px, -10.5px);
+}
+
+.variant_grab .cursor_offset {
+  transform: translate(-12px, -15px);
+}
+
+.variant_grabbing .cursor_offset {
+  transform: translate(-12px, -12px);
+}
+
+.variant_wait .cursor_offset {
+  transform: translate(-10.5px, -13.5px);
+}
+
+.variant_text .cursor_inner,
+.variant_notAllowed .cursor_inner,
+.variant_grab .cursor_inner,
+.variant_grabbing .cursor_inner,
+.variant_wait .cursor_inner {
+  transform-origin: 50% 50%;
 }
 
 .fill {
@@ -40,22 +119,24 @@
   fill: #000;
 }
 
-/* Hover on links/buttons: pixels invert and the arrow steps up a size,
-   anchored at the tip. */
-.hovering .cursor_arrow {
-  transform: scale(1.18);
+/* Hover on links/buttons/controls: arrow pixels invert and step up
+   a size, anchored at the tip. No native hand anywhere. */
+.hovering.variant_arrow .cursor_inner {
+  transform: scale(1.15);
 }
 
-.hovering .fill {
+.hovering.variant_arrow .fill,
+.hovering.variant_grab .fill {
   fill: #000;
 }
 
-.hovering .outline {
+.hovering.variant_arrow .outline,
+.hovering.variant_grab .outline {
   fill: #fff;
 }
 
-/* Click: brief pixel press, nudged down-right from the tip. */
-.click .cursor_arrow {
+/* Click: brief pixel press, nudged down-right from the hotspot. */
+.click .cursor_inner {
   animation: doClick 0.22s steps(2, end);
 }
 
@@ -65,7 +146,7 @@
   }
 
   40% {
-    transform: translate(1px, 1px) scale(0.88);
+    transform: translate(1px, 1px) scale(0.9);
   }
 
   100% {
@@ -73,21 +154,21 @@
   }
 }
 
-.hovering.click .cursor_arrow {
+.hovering.variant_arrow.click .cursor_inner {
   animation-name: doClickHover;
 }
 
 @keyframes doClickHover {
   0% {
-    transform: scale(1.18);
+    transform: scale(1.15);
   }
 
   40% {
-    transform: translate(1px, 1px) scale(1.04);
+    transform: translate(1px, 1px) scale(1.02);
   }
 
   100% {
-    transform: scale(1.18);
+    transform: scale(1.15);
   }
 }
 
@@ -103,12 +184,12 @@
 
 @media (prefers-reduced-motion: reduce) {
   .cursor,
-  .cursor_arrow {
+  .cursor_inner {
     transition: none;
   }
 
-  .click .cursor_arrow,
-  .hovering.click .cursor_arrow {
+  .click .cursor_inner,
+  .hovering.variant_arrow.click .cursor_inner {
     animation: none;
   }
 }

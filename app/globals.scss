@@ -65,18 +65,22 @@ body {
 }
 
 * {
-  cursor: none;
   text-decoration: none;
   box-sizing: border-box;
 }
 
-/* Text fields keep the native I-beam; the custom pixel cursor hides
-   itself over them (see Cursor.tsx). */
-input,
-textarea,
-select,
-[contenteditable] {
-  cursor: text;
+/* No native cursor anywhere on hover-capable devices: the custom
+   pixel cursor (Cursor.tsx) covers every state, arrow, link hover,
+   text I-beam, disabled, grab/grabbing and wait. !important beats
+   component rules like cursor: pointer in the header. */
+@media (hover: hover) and (pointer: fine) {
+  html,
+  body,
+  *,
+  *::before,
+  *::after {
+    cursor: none !important;
+  }
 }
 
 ::-webkit-scrollbar {
@@ -137,11 +141,13 @@ html {
   .frame_matte_left, .frame_matte_right { width: 8px; }
 }
 
-@media (pointer: coarse) {
+@media (pointer: coarse), (hover: none) {
   html,
   body,
-  * {
-    cursor: auto;
+  *,
+  *::before,
+  *::after {
+    cursor: auto !important;
   }
 }
 
