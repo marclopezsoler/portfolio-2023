@@ -1,0 +1,40 @@
+"use client";
+
+import { useEffect } from "react";
+
+import styles from "@/public/styles/components/Toast.module.scss";
+
+export type ToastState = {
+  kind: "ok" | "error";
+  message: string;
+} | null;
+
+interface ToastProps {
+  toast: ToastState;
+  onClose: () => void;
+}
+
+export default function Toast({ toast, onClose }: ToastProps) {
+  useEffect(() => {
+    if (!toast) return;
+    const timer = setTimeout(onClose, 5000);
+    return () => clearTimeout(timer);
+  }, [toast, onClose]);
+
+  if (!toast) return null;
+
+  return (
+    <div
+      className={`${styles.toast} ${toast.kind === "error" ? styles.error : styles.ok}`}
+      role="status"
+      aria-live="polite"
+    >
+      <span className={styles.prefix}>{toast.kind === "error" ? "[x]" : "[ok]"}</span>
+      <span className={styles.message}>{toast.message}</span>
+      <span className={styles.cursor} aria-hidden="true" />
+      <button type="button" className={styles.close} onClick={onClose} aria-label="dismiss">
+        x
+      </button>
+    </div>
+  );
+}

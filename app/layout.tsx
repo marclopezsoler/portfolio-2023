@@ -9,10 +9,6 @@ import Footer from "./components/Footer";
 import Header from "./components/Header";
 import Popup from "./components/Popup";
 
-import dynamic from "next/dynamic";
-
-const ClientNotifications = dynamic(() => import("./components/ClientNotifications"), { ssr: false });
-
 import "./globals.scss";
 
 interface RootLayoutProps {
@@ -113,14 +109,12 @@ const RootLayout = ({ children }: RootLayoutProps) => {
       </head>
 
       <body>
-        <ClientNotifications>
-          <section className="content">
-            <Header />
-            {isMobile ? <Popup /> : <Cursor />}
-            <div className="main">{children}</div>
-            <Footer />
-          </section>
-        </ClientNotifications>
+        <section className="content">
+          <Header />
+          {isMobile ? <Popup /> : <Cursor />}
+          <div className="main">{children}</div>
+          <Footer />
+        </section>
       </body>
     </html>
   );
