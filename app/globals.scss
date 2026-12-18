@@ -1,26 +1,66 @@
 @import "/public/styles/utilities/variables.scss";
 
+/* Theme tokens. Dark is the default (and what SSR/crawlers get);
+   [data-theme="light"] on <html> inverts the B&W system. */
+:root,
+html[data-theme="dark"] {
+  --bg: #000;
+  --fg: #fff;
+  --fg-90: rgba(255, 255, 255, 0.9);
+  --fg-88: rgba(255, 255, 255, 0.88);
+  --fg-85: rgba(255, 255, 255, 0.85);
+  --fg-82: rgba(255, 255, 255, 0.82);
+  --fg-75: rgba(255, 255, 255, 0.75);
+  --fg-65: rgba(255, 255, 255, 0.65);
+  --fg-55: rgba(255, 255, 255, 0.55);
+  --fg-40: rgba(255, 255, 255, 0.4);
+  --fg-35: rgba(255, 255, 255, 0.35);
+  --hairline: rgba(255, 255, 255, 0.18);
+  --dot: rgba(255, 255, 255, 0.13);
+  --header-bg: rgba(0, 0, 0, 0.88);
+  color-scheme: dark;
+}
+
+html[data-theme="light"] {
+  --bg: #fff;
+  --fg: #000;
+  --fg-90: rgba(0, 0, 0, 0.9);
+  --fg-88: rgba(0, 0, 0, 0.88);
+  --fg-85: rgba(0, 0, 0, 0.85);
+  --fg-82: rgba(0, 0, 0, 0.82);
+  --fg-75: rgba(0, 0, 0, 0.75);
+  --fg-65: rgba(0, 0, 0, 0.65);
+  --fg-55: rgba(0, 0, 0, 0.55);
+  --fg-40: rgba(0, 0, 0, 0.4);
+  --fg-35: rgba(0, 0, 0, 0.35);
+  --hairline: rgba(0, 0, 0, 0.18);
+  --dot: rgba(0, 0, 0, 0.13);
+  --header-bg: rgba(255, 255, 255, 0.88);
+  color-scheme: light;
+}
+
+
 html,
 body {
   padding: 0;
   margin: 0;
-  background-color: #000;
+  background-color: var(--bg);
   background-image: radial-gradient(
     circle,
-    rgba(255, 255, 255, 0.13) 1px,
+    var(--dot) 1px,
     transparent 1px
   );
   background-size: 28px 28px;
-  color: #fff;
+  color: var(--fg);
   cursor: none;
   width: 100%;
   min-height: 100vh;
   scroll-behavior: smooth;
 
   ::selection {
-    color: #000;
-    background: #fff;
-    -webkit-text-fill-color: #000;
+    color: var(--bg);
+    background: var(--fg);
+    -webkit-text-fill-color: var(--bg);
   }
 }
 
@@ -56,7 +96,7 @@ html {
   content: "";
   position: fixed;
   inset: 14px;
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  border: 1px solid var(--hairline);
   pointer-events: none;
   z-index: 60;
 }
@@ -77,4 +117,9 @@ html {
   * {
     cursor: auto;
   }
+}
+
+:focus-visible {
+  outline: 1px solid var(--fg-55);
+  outline-offset: 3px;
 }

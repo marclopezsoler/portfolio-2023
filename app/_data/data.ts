@@ -135,7 +135,7 @@ const works: Work[] = [
       "A lightweight React and TypeScript notification library published on npm, with a provider and hooks API and a live demo site.",
     description: [
       "notiflow is an open-source notification library for React. It provides a provider and hooks API so any part of an app can trigger customisable notifications without wiring up its own toast system.",
-      "It supports drag to dismiss and pause on hover, and ships with tests, a demo site and documentation. This portfolio uses it too.",
+      "It supports drag to dismiss and pause on hover, and ships with tests, a demo site and documentation.",
     ],
     context: "Open source",
     role: "Design, development, documentation and publishing",

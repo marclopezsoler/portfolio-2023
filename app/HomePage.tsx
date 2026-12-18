@@ -5,10 +5,13 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 
 import works from "./_data/data";
+import { projectText } from "./_data/i18n";
+import { usePreferences } from "./components/LanguageThemeProvider";
 
 import styles from "@/public/styles/Minimal.module.scss";
 
 const HomePage = () => {
+  const { lang, t } = usePreferences();
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
@@ -24,14 +27,14 @@ const HomePage = () => {
     >
       <main className={styles.page}>
         <section className={styles.hero}>
-          <p className={styles.kicker}>{"// product engineer"}</p>
+          <p className={styles.kicker}>{t.home.kicker}</p>
           <h1 className={styles.title}>marc lópez</h1>
           <p className={styles.lede}>
-            I build AI assistants and SaaS products.
+            {t.home.lede}
           </p>
           <div>
             <Link href="/work" className={styles.text_link}>
-              {"view work ->"}
+              {t.home.viewWork}
             </Link>
             <span className={styles.block_cursor} aria-hidden="true" />
           </div>
@@ -49,11 +52,11 @@ const HomePage = () => {
         <span className={styles.edge_right} aria-hidden="true">
           ts / react / node
         </span>
-        <nav className={styles.bottom_bar} aria-label="Highlighted projects">
+        <nav className={styles.bottom_bar} aria-label={t.home.highlighted}>
           {featuredWorks.map((work, index) => (
             <Link key={work.id} href={`/work/${work.id}`}>
               <span>{String(index + 1).padStart(2, "0")}</span>
-              {work.title.toLowerCase()}
+              {(projectText[work.id]?.[lang]?.title ?? work.title).toLowerCase()}
             </Link>
           ))}
         </nav>

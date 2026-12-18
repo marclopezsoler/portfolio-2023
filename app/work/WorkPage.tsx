@@ -5,6 +5,8 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 
 import works from "../_data/data";
+import { projectText } from "../_data/i18n";
+import { usePreferences } from "../components/LanguageThemeProvider";
 
 import styles from "@/public/styles/Minimal.module.scss";
 
@@ -22,6 +24,7 @@ const shortNames: Record<string, string> = {
 };
 
 const WorkPage = () => {
+  const { lang, t } = usePreferences();
   const [activeFilter, setActiveFilter] = useState("all");
 
   useEffect(() => {
@@ -47,13 +50,13 @@ const WorkPage = () => {
         <div className={styles.work_grid}>
           <header>
             <p className={styles.kicker}>
-              {`// ${String(works.length).padStart(2, "0")} projects`}
+              {`// ${String(works.length).padStart(2, "0")} ${t.work.projects}`}
             </p>
-            <h1 className={styles.title}>work</h1>
+            <h1 className={styles.title}>{t.work.title}</h1>
             <div
               className={styles.filters}
               role="group"
-              aria-label="Filter projects"
+              aria-label={t.work.filterLabel}
             >
               {filters.map((filter, index) => (
                 <span key={filter}>
@@ -66,14 +69,14 @@ const WorkPage = () => {
                     }
                     aria-pressed={activeFilter === filter}
                   >
-                    {filter}
+                    {t.work.filters[filter] ?? filter}
                   </button>
                 </span>
               ))}
             </div>
             <p className={styles.count}>
               {visibleWorks.length}{" "}
-              {visibleWorks.length === 1 ? "project" : "projects"}
+              {visibleWorks.length === 1 ? t.work.project : t.work.projects}
             </p>
             <p className={styles.sr_only}>
               Selected projects by Marc López:{" "}
@@ -87,7 +90,9 @@ const WorkPage = () => {
                 <Link
                   href={`/work/${work.id}`}
                   className={styles.index_row}
-                  title={`${work.title}: ${work.subtitle}`}
+                  title={`${projectText[work.id]?.[lang]?.title ?? work.title}: ${
+                    projectText[work.id]?.[lang]?.subtitle ?? work.subtitle
+                  }`}
                 >
                   <span className={styles.index_num}>
                     {String(works.indexOf(work) + 1).padStart(2, "0")}

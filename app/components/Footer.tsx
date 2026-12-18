@@ -1,14 +1,20 @@
-import styles from "@/public/styles/components/Footer.module.scss";
+"use client";
+
 import Link from "next/link";
 
+import { usePreferences } from "./LanguageThemeProvider";
+
+import styles from "@/public/styles/components/Footer.module.scss";
+
 export default function Footer() {
+  const { t } = usePreferences();
   return (
     <footer className={styles.footer}>
-      <nav className={styles.footer_row} aria-label="Footer">
-        <Link href="/" className={styles.footer_link}>home</Link>
-        <Link href="/work" className={styles.footer_link}>work</Link>
-        <Link href="/about" className={styles.footer_link}>about</Link>
-        <Link href="/contact" className={styles.footer_link}>contact</Link>
+      <nav className={styles.footer_row} aria-label={t.footerNav}>
+        <Link href="/" className={styles.footer_link}>{t.nav.home}</Link>
+        <Link href="/work" className={styles.footer_link}>{t.nav.work}</Link>
+        <Link href="/about" className={styles.footer_link}>{t.nav.about}</Link>
+        <Link href="/contact" className={styles.footer_link}>{t.nav.contact}</Link>
         <a href="https://www.linkedin.com/in/marclopezsoler/" target="_blank" rel="noreferrer" className={styles.footer_link}>linkedin</a>
         <a href="https://github.com/marclopezsoler" target="_blank" rel="noreferrer" className={styles.footer_link}>github</a>
         <a href="https://www.instagram.com/lopezsmarc/" target="_blank" rel="noreferrer" className={styles.footer_link}>instagram</a>

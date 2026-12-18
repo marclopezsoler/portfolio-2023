@@ -7,6 +7,7 @@ import { isMobile } from "react-device-detect";
 import Cursor from "./components/Cursor";
 import Footer from "./components/Footer";
 import Header from "./components/Header";
+import LanguageThemeProvider from "./components/LanguageThemeProvider";
 import Popup from "./components/Popup";
 
 import "./globals.scss";
@@ -77,9 +78,15 @@ const structuredData = {
 
 const RootLayout = ({ children }: RootLayoutProps) => {
   return (
-    <html lang="en" className="main">
+    <html lang="en" className="main" suppressHydrationWarning>
       <head>
         <meta name="theme-color" content="#000" />
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "try{var t=localStorage.getItem('ml-theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name=\"theme-color\"]');if(m)m.setAttribute('content',t==='light'?'#fff':'#000');}var l=localStorage.getItem('ml-lang');if(l==='es'||l==='ca'||l==='en')document.documentElement.lang=l;}catch(e){}",
+          }}
+        />
         <meta
           name="robots"
           content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
@@ -112,12 +119,14 @@ const RootLayout = ({ children }: RootLayoutProps) => {
       </head>
 
       <body>
-        <section className="content">
-          <Header />
-          {isMobile ? <Popup /> : <Cursor />}
-          <div className="main">{children}</div>
-          <Footer />
-        </section>
+        <LanguageThemeProvider>
+          <section className="content">
+            <Header />
+            {isMobile ? <Popup /> : <Cursor />}
+            <div className="main">{children}</div>
+            <Footer />
+          </section>
+        </LanguageThemeProvider>
       </body>
     </html>
   );

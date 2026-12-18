@@ -12,22 +12,22 @@
 .popup {
   max-width: 100vw;
   position: fixed;
-  color: $blue;
+  color: var(--bg);
   font-family: $font-texts;
   font-weight: 500;
   width: 80%;
   text-align: center;
   padding: 2%;
-  border: 2px solid $green;
+  border: 2px solid var(--fg);
 
   top: -25vh;
 
-  background-color: $greenop;
+  background-color: var(--fg-75);
   box-shadow: 0 8px 32px 0 $blueop;
   backdrop-filter: blur(4px);
   -webkit-backdrop-filter: blur(4px);
   border-radius: 1000px;
-  border: 1px solid $green;
+  border: 1px solid var(--fg);
 
   z-index: 9999999999999999999999999999999999; //SET TO MAX, ONLY SHOWS IN MOBILE DON'T BOTHER ABOUT CURSOR Z-INDEX
 

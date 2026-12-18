@@ -2,11 +2,13 @@
 
 import React, { useCallback, useState } from "react";
 
+import { usePreferences } from "./LanguageThemeProvider";
 import Toast, { ToastState } from "./Toast";
 
 import styles from "@/public/styles/components/ContactForm.module.scss";
 
 export default function ContactForm() {
+  const { t } = usePreferences();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
@@ -29,23 +31,17 @@ export default function ContactForm() {
       });
 
       if (!res.ok) {
-        const data = await res.json().catch(() => null);
-        setToast({
-          kind: "error",
-          message: data?.error ?? "something went wrong. please try again.",
-        });
+        await res.json().catch(() => null);
+        setToast({ kind: "error", message: t.contact.error });
         return;
       }
 
       setName("");
       setEmail("");
       setMessage("");
-      setToast({ kind: "ok", message: "message sent." });
+      setToast({ kind: "ok", message: t.contact.sent });
     } catch {
-      setToast({
-        kind: "error",
-        message: "network error. please check your connection and try again.",
-      });
+      setToast({ kind: "error", message: t.contact.networkError });
     } finally {
       setLoading(false);
     }
@@ -55,7 +51,7 @@ export default function ContactForm() {
     <>
       <form onSubmit={sendEmail} className={styles.main}>
         <div>
-          <label htmlFor="contact-name">name</label>
+          <label htmlFor="contact-name">{t.contact.name}</label>
           <input
             id="contact-name"
             type="text"
@@ -68,7 +64,7 @@ export default function ContactForm() {
           />
         </div>
         <div>
-          <label htmlFor="contact-email">email</label>
+          <label htmlFor="contact-email">{t.contact.email}</label>
           <input
             id="contact-email"
             type="email"
@@ -81,7 +77,7 @@ export default function ContactForm() {
           />
         </div>
         <div>
-          <label htmlFor="contact-message">message</label>
+          <label htmlFor="contact-message">{t.contact.message}</label>
           <textarea
             id="contact-message"
             name="message"
@@ -94,7 +90,7 @@ export default function ContactForm() {
           />
         </div>
         <div className={styles.honeypot} aria-hidden="true">
-          <label htmlFor="contact-company">company</label>
+          <label htmlFor="contact-company">{t.contact.company}</label>
           <input
             id="contact-company"
             type="text"
@@ -106,7 +102,7 @@ export default function ContactForm() {
           />
         </div>
         <button type="submit" className={styles.button} disabled={loading}>
-          {loading ? "sending..." : "send ->"}
+          {loading ? t.contact.sending : t.contact.send}
         </button>
       </form>
       <Toast toast={toast} onClose={closeToast} />

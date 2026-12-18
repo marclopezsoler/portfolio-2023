@@ -11,15 +11,15 @@
   justify-content: space-between;
   gap: 1.5rem;
   padding: 1.1rem clamp(1.25rem, 4vw, 3rem);
-  background: rgba(0, 0, 0, 0.88);
+  background: var(--header-bg);
   backdrop-filter: blur(6px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+  border-bottom: 1px solid var(--hairline);
   font-family: $font-mono;
   font-size: 0.9rem;
 }
 
 .path {
-  color: #fff;
+  color: var(--fg);
   text-decoration: none;
   white-space: nowrap;
   overflow: hidden;
@@ -33,14 +33,14 @@
 }
 
 .nav_link {
-  color: rgba(255, 255, 255, 0.55);
+  color: var(--fg-55);
   text-decoration: none;
   padding-bottom: 0.2rem;
-  &:hover { color: #fff; }
+  &:hover { color: var(--fg); }
 }
 
 .active {
-  color: #fff;
+  color: var(--fg);
   text-decoration: underline;
   text-underline-offset: 0.45em;
 }
@@ -60,7 +60,7 @@
   &::after {
     content: "";
     position: absolute;
-    background: rgba(255, 255, 255, 0.65);
+    background: var(--fg-65);
   }
   &::before { left: 8px; top: 0; width: 1px; height: 17px; }
   &::after { left: 0; top: 8px; width: 17px; height: 1px; }
@@ -78,4 +78,86 @@
   }
   .crosshairs { inset: 8px; }
   .path { max-width: 45vw; }
+}
+
+/* language selector + theme toggle */
+.right {
+  display: flex;
+  align-items: center;
+  gap: clamp(1.25rem, 3vw, 2.75rem);
+  flex-shrink: 0;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  flex-shrink: 0;
+}
+
+.control_button {
+  background: none;
+  border: 0;
+  padding: 0 0 0.2rem;
+  font: inherit;
+  color: var(--fg-55);
+  white-space: nowrap;
+  &:hover { color: var(--fg); }
+}
+
+.selector {
+  position: relative;
+}
+
+.menu {
+  position: absolute;
+  top: calc(100% + 0.85rem);
+  right: 0;
+  min-width: 9.5rem;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  border: 1px solid var(--hairline);
+  padding: 0.35rem 0;
+  z-index: 80;
+}
+
+.menu_item {
+  display: flex;
+  align-items: baseline;
+  gap: 0.9rem;
+  background: none;
+  border: 0;
+  padding: 0.5rem 0.9rem;
+  font: inherit;
+  text-align: left;
+  color: var(--fg-55);
+  &:hover, &:focus-visible { color: var(--fg); }
+}
+
+.menu_item_active {
+  color: var(--fg);
+  text-decoration: underline;
+  text-underline-offset: 0.4em;
+}
+
+.menu_name {
+  color: var(--fg-35);
+  font-size: 0.85em;
+}
+
+.path_short { display: none; }
+
+@media (max-width: 640px) {
+  .header {
+    gap: 0.75rem;
+    padding: 0.9rem 0.75rem;
+    font-size: 0.72rem;
+  }
+  .path_full { display: none; }
+  .path_short { display: inline; }
+  .path { max-width: 26vw; }
+  .right { gap: 0.85rem; }
+  .nav { gap: 0.85rem; }
+  .controls { gap: 0.7rem; }
 }

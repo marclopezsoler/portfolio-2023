@@ -5,6 +5,8 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 
 import works from "@/app/_data/data";
+import { projectText } from "@/app/_data/i18n";
+import { usePreferences } from "@/app/components/LanguageThemeProvider";
 
 import styles from "@/public/styles/Minimal.module.scss";
 
@@ -13,6 +15,8 @@ interface WorkDetailParams {
 }
 
 export default function WorkDetailPage({ params }: WorkDetailParams) {
+  const { lang, t } = usePreferences();
+
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
@@ -24,15 +28,22 @@ export default function WorkDetailPage({ params }: WorkDetailParams) {
     return (
       <main className={styles.page}>
         <p className={styles.kicker}>{"// 404"}</p>
-        <h1 className={styles.title}>not found</h1>
+        <h1 className={styles.title}>{t.detail.notFound}</h1>
         <Link href="/work" className={styles.text_link}>
-          {"<- back to work"}
+          {t.detail.backToWork}
         </Link>
       </main>
     );
   }
 
+  const text = projectText[work.id]?.[lang];
+  const title = text?.title ?? work.title;
+  const subtitle = text?.subtitle ?? work.subtitle;
+  const summary = text?.summary ?? work.summary;
+  const description = text?.description ?? work.description;
+  const highlights = text?.highlights ?? work.highlights;
   const nextWork = works[(workIndex + 1) % works.length];
+  const nextTitle = projectText[nextWork.id]?.[lang]?.title ?? nextWork.title;
   const indexLabel = String(workIndex + 1).padStart(2, "0");
 
   return (
@@ -44,32 +55,34 @@ export default function WorkDetailPage({ params }: WorkDetailParams) {
     >
       <main className={styles.page}>
         <Link href="/work" className={styles.back_link}>
-          {"<- work"}
+          {t.detail.back}
         </Link>
         <div className={styles.split}>
           <header>
-            <p className={styles.kicker}>{`// ${indexLabel} case study`}</p>
-            <h1 className={styles.title}>{work.title}</h1>
-            <p className={styles.lede}>{work.subtitle}.</p>
+            <p className={styles.kicker}>{`// ${indexLabel} ${t.detail.caseStudy}`}</p>
+            <h1 className={styles.title}>{title}</h1>
+            <p className={styles.lede}>{subtitle}.</p>
             <div className={styles.meta}>
               <div className={styles.meta_row}>
-                <span className={styles.meta_label}>role</span>
-                <p className={styles.meta_value}>{work.role.toLowerCase()}</p>
+                <span className={styles.meta_label}>{t.detail.role}</span>
+                <p className={styles.meta_value}>{(text?.role ?? work.role).toLowerCase()}</p>
               </div>
               <div className={styles.meta_row}>
-                <span className={styles.meta_label}>context</span>
+                <span className={styles.meta_label}>{t.detail.context}</span>
                 <p className={styles.meta_value}>
-                  {work.context.toLowerCase()}
+                  {(text?.context ?? work.context).toLowerCase()}
                 </p>
               </div>
               {work.period ? (
                 <div className={styles.meta_row}>
-                  <span className={styles.meta_label}>period</span>
-                  <p className={styles.meta_value}>{work.period}</p>
+                  <span className={styles.meta_label}>{t.detail.period}</span>
+                  <p className={styles.meta_value}>
+                    {text?.period ?? work.period}
+                  </p>
                 </div>
               ) : null}
               <div className={styles.meta_row}>
-                <span className={styles.meta_label}>stack</span>
+                <span className={styles.meta_label}>{t.detail.stack}</span>
                 <p className={styles.meta_value}>
                   {work.stack.join(" / ").toLowerCase()}
                 </p>
@@ -82,14 +95,14 @@ export default function WorkDetailPage({ params }: WorkDetailParams) {
                 rel="noreferrer"
                 className={styles.text_link}
               >
-                {(work.linkLabel ?? "Open project").toLowerCase()} {"->"}
+                {(text?.linkLabel ?? work.linkLabel ?? t.detail.openProject).toLowerCase()} {"->"}
               </a>
             ) : null}
           </header>
-          <section aria-label="What I built">
-            <h2 className={styles.section_title}>what i built</h2>
+          <section aria-label={t.detail.whatIBuilt}>
+            <h2 className={styles.section_title}>{t.detail.whatIBuilt}</h2>
             <ol className={styles.highlights}>
-              {work.highlights.map((highlight, index) => (
+              {highlights.map((highlight, index) => (
                 <li key={highlight} className={styles.highlight}>
                   <span className={styles.highlight_index}>
                     {String(index + 1).padStart(2, "0")}
@@ -102,9 +115,9 @@ export default function WorkDetailPage({ params }: WorkDetailParams) {
         </div>
 
         <section className={styles.section}>
-          <h2 className={styles.section_title}>{"// overview"}</h2>
-          <p className={styles.paragraph}>{work.summary}</p>
-          {work.description.map((paragraph) => (
+          <h2 className={styles.section_title}>{t.detail.overview}</h2>
+          <p className={styles.paragraph}>{summary}</p>
+          {description.map((paragraph) => (
             <p key={paragraph.slice(0, 32)} className={styles.paragraph}>
               {paragraph}
             </p>
@@ -112,7 +125,7 @@ export default function WorkDetailPage({ params }: WorkDetailParams) {
         </section>
 
         <section className={styles.section}>
-          <h2 className={styles.section_title}>{"// stack"}</h2>
+          <h2 className={styles.section_title}>{t.detail.stackHeading}</h2>
           <div className={styles.tags}>
             {work.stack.map((item) => (
               <span key={item}>{item.toLowerCase()}</span>
@@ -122,7 +135,7 @@ export default function WorkDetailPage({ params }: WorkDetailParams) {
 
         <div className={styles.next_bar}>
           <Link href={`/work/${nextWork.id}`}>
-            next: {nextWork.title.toLowerCase()} {"->"}
+            {t.detail.next}: {nextTitle.toLowerCase()} {"->"}
           </Link>
           <span>
             {indexLabel} / {String(works.length).padStart(2, "0")}

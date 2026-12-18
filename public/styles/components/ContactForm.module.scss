@@ -15,7 +15,7 @@
   label {
     font-family: $font-mono;
     font-size: 0.9rem;
-    color: rgba(255, 255, 255, 0.55);
+    color: var(--fg-55);
   }
 
   .name,
@@ -23,29 +23,29 @@
   .message {
     width: 100%;
     border: none;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+    border-bottom: 1px solid var(--fg-35);
     background: transparent;
     border-radius: 0;
     resize: vertical;
     outline: none;
-    color: #fff;
+    color: var(--fg);
     font-family: $font-mono;
     font-size: 1rem;
     padding: 0.45rem 0;
-    caret-color: #fff;
+    caret-color: var(--fg);
     transition: border-color 0.2s;
 
     &:focus {
-      border-bottom-color: #fff;
+      border-bottom-color: var(--fg);
     }
 
     &:-webkit-autofill,
     &:-webkit-autofill:hover,
     &:-webkit-autofill:focus {
-      -webkit-text-fill-color: #fff;
-      -webkit-box-shadow: 0 0 0 1000px #000 inset;
-      box-shadow: 0 0 0 1000px #000 inset;
-      caret-color: #fff;
+      -webkit-text-fill-color: var(--fg);
+      -webkit-box-shadow: 0 0 0 1000px var(--bg) inset;
+      box-shadow: 0 0 0 1000px var(--bg) inset;
+      caret-color: var(--fg);
     }
   }
 }
@@ -57,18 +57,18 @@
   padding: 0 0 0.3rem;
   font-family: $font-mono;
   font-size: 1rem;
-  color: #fff;
+  color: var(--fg);
   text-decoration: underline;
   text-underline-offset: 0.45em;
-  text-decoration-color: rgba(255, 255, 255, 0.35);
+  text-decoration-color: var(--fg-35);
   transition: text-decoration-color 0.2s;
 
   &:hover:not(:disabled) {
-    text-decoration-color: #fff;
+    text-decoration-color: var(--fg);
   }
 
   &:disabled {
-    color: rgba(255, 255, 255, 0.4);
+    color: var(--fg-40);
   }
 }
 

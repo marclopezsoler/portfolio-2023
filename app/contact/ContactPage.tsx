@@ -4,10 +4,12 @@ import { useEffect } from "react";
 import { motion } from "framer-motion";
 
 import ContactForm from "../components/ContactForm";
+import { usePreferences } from "../components/LanguageThemeProvider";
 
 import styles from "@/public/styles/Minimal.module.scss";
 
 const ContactPage = () => {
+  const { t } = usePreferences();
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
@@ -22,15 +24,15 @@ const ContactPage = () => {
       <main className={styles.page}>
         <div className={styles.split}>
           <header>
-            <p className={styles.kicker}>{"// ping"}</p>
-            <h1 className={styles.title}>let&apos;s talk</h1>
-            <p className={styles.lede}>Tell me what you are building.</p>
+            <p className={styles.kicker}>{t.contact.kicker}</p>
+            <h1 className={styles.title}>{t.contact.title}</h1>
+            <p className={styles.lede}>{t.contact.lede}</p>
           </header>
-          <section aria-label="Contact form">
+          <section aria-label={t.contact.formLabel}>
             <ContactForm />
           </section>
         </div>
-        <nav className={styles.links_row} aria-label="Profiles">
+        <nav className={styles.links_row} aria-label={t.contact.profiles}>
           <a
             href="https://www.linkedin.com/in/marclopezsoler/"
             target="_blank"

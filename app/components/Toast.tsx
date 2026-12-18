@@ -2,6 +2,8 @@
 
 import { useEffect } from "react";
 
+import { usePreferences } from "./LanguageThemeProvider";
+
 import styles from "@/public/styles/components/Toast.module.scss";
 
 export type ToastState = {
@@ -15,6 +17,7 @@ interface ToastProps {
 }
 
 export default function Toast({ toast, onClose }: ToastProps) {
+  const { t } = usePreferences();
   useEffect(() => {
     if (!toast) return;
     const timer = setTimeout(onClose, 5000);
@@ -32,7 +35,7 @@ export default function Toast({ toast, onClose }: ToastProps) {
       <span className={styles.prefix}>{toast.kind === "error" ? "[x]" : "[ok]"}</span>
       <span className={styles.message}>{toast.message}</span>
       <span className={styles.cursor} aria-hidden="true" />
-      <button type="button" className={styles.close} onClick={onClose} aria-label="dismiss">
+      <button type="button" className={styles.close} onClick={onClose} aria-label={t.contact.dismiss}>
         x
       </button>
     </div>

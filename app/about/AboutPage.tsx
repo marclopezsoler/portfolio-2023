@@ -4,28 +4,13 @@ import { useEffect } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 
+import { usePreferences } from "../components/LanguageThemeProvider";
+
 import styles from "@/public/styles/Minimal.module.scss";
 
-const facts: Array<[string, string]> = [
-  ["base", "barcelona"],
-  ["languages", "es / ca / en"],
-  ["stack", "ts · react · node · nestjs"],
-  ["focus", "ai assistants · saas · mobile"],
-  ["education", "citm · upc"],
-];
-
-const skills = [
-  "typescript, react & next.js",
-  "react native",
-  "node.js & nestjs",
-  "llm, rag & ai agents",
-  "postgresql & pgvector",
-  "docker, gcp & ci/cd",
-  "product & ux/ui design",
-  "telephony & webrtc",
-];
-
 const AboutPage = () => {
+  const { t } = usePreferences();
+
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
@@ -40,17 +25,17 @@ const AboutPage = () => {
       <main className={styles.page}>
         <div className={styles.split}>
           <header>
-            <p className={styles.kicker}>{"// whoami"}</p>
+            <p className={styles.kicker}>{t.about.kicker}</p>
             <h1 className={styles.title}>marc lópez</h1>
             <p className={styles.lede}>
-              Product engineer in Barcelona.
+              {t.about.ledeTop}
               <br />
-              Multimedia background, full-stack present.
+              {t.about.ledeBottom}
             </p>
             <span className={styles.block_cursor} aria-hidden="true" />
           </header>
           <div className={styles.meta} style={{ marginTop: 0 }}>
-            {facts.map(([label, value]) => (
+            {t.about.facts.map(([label, value]) => (
               <div key={label} className={styles.meta_row}>
                 <span className={styles.meta_label}>{label}</span>
                 <p className={styles.meta_value}>{value}</p>
@@ -60,60 +45,25 @@ const AboutPage = () => {
         </div>
 
         <section className={styles.section}>
-          <h2 className={styles.section_title}>{"// background"}</h2>
-          <p className={styles.paragraph}>
-            A multimedia graduate from CITM (UPC) with a postgraduate in
-            full-stack web technologies from UPC School. I currently work as a
-            Product Engineer at Polaris Technologies, where I am one of the
-            developers building NEXEN, an AI-powered customer communications
-            platform.
-          </p>
-          <p className={styles.paragraph}>
-            <b>applied AI</b> is a large part of my work. I build AI
-            assistants for customer service in chat and by voice, a citizen
-            assistant for the public sector with retrieval-augmented
-            generation and live-data tools, and the assistant features inside
-            NEXEN, with MCP tools, human handoff and multilingual support.
-            Outside work I research RAG, embeddings and document search,
-            including Catalan embeddings.
-          </p>
-          <p className={styles.paragraph}>
-            <b>product engineering</b> means I work across the whole product:
-            web, mobile and desktop clients, telephony and WebRTC,
-            conversation flows, analytics and internationalisation, with
-            TypeScript, React, React Native, Node.js and NestJS.
-          </p>
-          <p className={styles.paragraph}>
-            <b>backend and data</b> covers the systems underneath:
-            PostgreSQL with pgvector for semantic search, Redis, multi-tenant
-            data models, role-based access, payments and integrations with
-            third-party services.
-          </p>
-          <p className={styles.paragraph}>
-            <b>cloud and delivery</b> is Docker, Google Cloud and CI/CD
-            pipelines, with the environments, secrets and release process
-            each product needs.
-          </p>
-          <p className={styles.paragraph}>
-            <b>design and multimedia</b> is where I started. Before Polaris I
-            worked in web design and development and in HMI UX/UI testing for
-            automotive. My interactive exhibition neuragest, built with
-            p5.js and AI, won an award at the Setmana del Talent and was
-            presented at Integrated Systems Europe. I also maintain notiflow,
-            an open-source React notification library published on npm.
-          </p>
+          <h2 className={styles.section_title}>{t.about.background}</h2>
+          <p className={styles.paragraph}>{t.about.intro}</p>
+          {t.about.paragraphs.map(([lead, rest]) => (
+            <p key={lead} className={styles.paragraph}>
+              <b>{lead}</b> {rest}
+            </p>
+          ))}
         </section>
 
         <section className={styles.section}>
-          <h2 className={styles.section_title}>{"// skills"}</h2>
+          <h2 className={styles.section_title}>{t.about.skillsHeading}</h2>
           <div className={styles.tags}>
-            {skills.map((skill) => (
+            {t.about.skills.map((skill) => (
               <span key={skill}>{skill}</span>
             ))}
           </div>
         </section>
 
-        <nav className={styles.links_row} aria-label="Profiles">
+        <nav className={styles.links_row} aria-label={t.about.profiles}>
           <a
             href="https://www.linkedin.com/in/marclopezsoler/"
             target="_blank"
@@ -131,7 +81,7 @@ const AboutPage = () => {
           <a href="/assets/CV_MarcLopez.pdf" target="_blank">
             {"cv ->"}
           </a>
-          <Link href="/contact">{"contact ->"}</Link>
+          <Link href="/contact">{t.about.contactLink}</Link>
         </nav>
       </main>
     </motion.div>
