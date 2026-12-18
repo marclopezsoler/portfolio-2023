@@ -221,19 +221,19 @@
   .header { border-bottom: 1px solid var(--gloss-rim); border-radius: 0 0 22px 22px; box-shadow: 0 14px 34px rgba(2, 0, 10, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.22); }
   .nav_link, .control_button {
     padding: 0.42rem 0.95rem; height: auto; border-radius: 999px; color: var(--fg-75);
-    background: var(--gloss-graphite); background-attachment: fixed;
-    border: 1px solid var(--gloss-rim); box-shadow: var(--gloss-shadow);
-    transition: transform 0.18s ease, filter 0.18s ease;
-    &:hover { color: #fff; transform: translateY(-1px); filter: brightness(1.14); }
+    background: var(--gloss-graphite);
+    border: 1px solid transparent; box-shadow: var(--gloss-shadow);
+    transition: transform 0.18s ease, filter 0.18s ease; text-shadow: var(--gloss-text-shadow);
+    &:hover { color: #fff; transform: translateY(-1px); filter: brightness(1.14); box-shadow: var(--gloss-shadow-hover); }
   }
-  .active { background: var(--gloss-violet); background-attachment: fixed; color: #fff; text-decoration: none; }
+  .active { background: var(--gloss-violet); color: #fff; text-decoration: none; box-shadow: var(--gloss-shadow-hover); }
   .theme_button { width: 2.1rem; height: 2.1rem; border-radius: 50%; }
   .menu {
-    border-radius: 18px; border: 1px solid var(--gloss-rim); padding: 0.45rem;
-    background: var(--gloss-graphite); background-attachment: fixed; box-shadow: var(--gloss-shadow);
+    border-radius: 18px; border: 1px solid transparent; padding: 0.45rem;
+    background: var(--gloss-graphite); box-shadow: var(--gloss-shadow);
   }
   .menu_item { border-radius: 12px; color: var(--fg-75);
-    &:hover, &:focus-visible { background: var(--gloss-violet); background-attachment: fixed; color: #fff; } }
+    &:hover, &:focus-visible { background: var(--gloss-violet); color: #fff; } }
   .menu_item_active { color: #fff; text-decoration: none; }
   @media (max-width: 640px) { .nav_link, .control_button { padding: 0.36rem 0.65rem; } }
 }

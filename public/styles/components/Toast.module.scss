@@ -103,8 +103,8 @@
 
 /* gloss theme */
 :global(html[data-theme="metal"]) .toast {
-  border-radius: 999px; border: 1px solid var(--gloss-rim);
-  background: var(--gloss-violet); background-attachment: fixed;
+  border-radius: 999px; border: 1px solid transparent; text-shadow: var(--gloss-text-shadow);
+  background: var(--gloss-violet);
   box-shadow: var(--gloss-shadow); color: #fff;
   .prefix { color: rgba(255, 255, 255, 0.75); }
   .cursor { background: #fff; border-radius: 2px; }
