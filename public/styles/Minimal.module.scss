@@ -252,8 +252,16 @@ $gray-dim: var(--fg-35);
   line-height: 1.7;
   letter-spacing: 0;
 }
-.filters button { letter-spacing: 0.01em; }
-.filters .filter_active { background: var(--fg); color: var(--bg); text-decoration: none; padding: 0 0.35rem; }
+.filters button { letter-spacing: 0.01em; padding: 0 0.35rem; }
+.filters button:hover,
+.filters button:focus-visible,
+.filters .filter_active,
+.filters .filter_active:hover,
+.filters .filter_active:focus-visible {
+  background: var(--fg);
+  color: var(--bg);
+  text-decoration: none;
+}
 .index_list { border-left: 1px solid $hairline; }
 .index_row {
   display: grid;
