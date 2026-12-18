@@ -15,9 +15,14 @@
   border-bottom: 1px solid var(--hairline);
   font-family: $font-mono;
   font-size: 0.9rem;
+  line-height: 1;
 }
 
 .path {
+  display: inline-flex;
+  align-items: center;
+  height: 1.35rem;
+  line-height: 1;
   color: var(--fg);
   text-decoration: none;
   white-space: nowrap;
@@ -27,14 +32,19 @@
 
 .nav {
   display: flex;
+  align-items: center;
   gap: clamp(1.25rem, 3vw, 2.75rem);
   flex-shrink: 0;
 }
 
 .nav_link {
+  display: inline-flex;
+  align-items: center;
+  height: 1.35rem;
+  line-height: 1;
   color: var(--fg-55);
   text-decoration: none;
-  padding-bottom: 0.2rem;
+  padding: 0;
   &:hover { color: var(--fg); }
 }
 
@@ -95,9 +105,14 @@
 }
 
 .control_button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  height: 1.35rem;
+  line-height: 1;
   background: none;
   border: 0;
-  padding: 0 0 0.2rem;
+  padding: 0;
   font: inherit;
   color: var(--fg-55);
   white-space: nowrap;
@@ -137,11 +152,14 @@
 
 .selector {
   position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: 1.35rem;
 }
 
 .menu {
   position: absolute;
-  top: calc(100% + 0.85rem);
+  top: calc(100% + 1.05rem);
   right: 0;
   min-width: 9.5rem;
   display: flex;
