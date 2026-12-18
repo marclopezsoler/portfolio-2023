@@ -100,30 +100,41 @@ html {
   position: relative;
 }
 
-/* Hairline frame inset from the viewport edges. The box-shadow spread
-   paints an opaque matte in the theme background over the strips between
-   the frame and the viewport edges, so scrolling content is hidden behind
-   the frame instead of showing through. Sits above page content (z 60),
-   below crosshairs (61), header/dropdown (70/80), toast and cursor. */
+/* Hairline frame inset from the viewport edges. */
 .content::before {
   content: "";
   position: fixed;
   inset: 14px;
   border: 1px solid var(--hairline);
-  box-shadow: 0 0 0 14px var(--bg);
   pointer-events: none;
-  z-index: 60;
+  z-index: 69;
 }
+
+/* Opaque matte bars outside the frame: four fixed strips in the solid
+   theme background, so scrolling content is hidden behind the frame
+   edges instead of showing through (the previous box-shadow matte on
+   .content::before leaked at the top, behind/above the header strip).
+   Above page content (z 68), below header (70), crosshairs (71),
+   dropdown (80, inside header), toast (1000) and cursor. */
+.frame_matte {
+  position: fixed;
+  background: var(--bg);
+  pointer-events: none;
+  z-index: 68;
+}
+.frame_matte_top { top: 0; left: 0; right: 0; height: 14px; }
+.frame_matte_bottom { bottom: 0; left: 0; right: 0; height: 14px; }
+.frame_matte_left { top: 0; bottom: 0; left: 0; width: 14px; }
+.frame_matte_right { top: 0; bottom: 0; right: 0; width: 14px; }
 
 .main {
   flex-grow: 1;
 }
 
 @media (max-width: 900px) {
-  .content::before {
-    inset: 8px;
-    box-shadow: 0 0 0 8px var(--bg);
-  }
+  .content::before { inset: 8px; }
+  .frame_matte_top, .frame_matte_bottom { height: 8px; }
+  .frame_matte_left, .frame_matte_right { width: 8px; }
 }
 
 @media (pointer: coarse) {

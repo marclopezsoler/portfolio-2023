@@ -47,7 +47,7 @@
 .crosshairs {
   position: fixed;
   inset: 14px;
-  z-index: 61;
+  z-index: 71; /* above frame matte (68) and header (70) at corners */
   pointer-events: none;
 }
 

@@ -121,6 +121,10 @@ const RootLayout = ({ children }: RootLayoutProps) => {
       <body>
         <LanguageThemeProvider>
           <section className="content">
+            <div className="frame_matte frame_matte_top" aria-hidden="true" />
+            <div className="frame_matte frame_matte_bottom" aria-hidden="true" />
+            <div className="frame_matte frame_matte_left" aria-hidden="true" />
+            <div className="frame_matte frame_matte_right" aria-hidden="true" />
             <Header />
             {isMobile ? <Popup /> : <Cursor />}
             <div className="main">{children}</div>
