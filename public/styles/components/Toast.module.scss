@@ -3,7 +3,7 @@
 .toast {
   position: fixed;
   left: 50%;
-  bottom: 2rem;
+  bottom: calc(2rem + env(safe-area-inset-bottom, 0px));
   transform: translateX(-50%);
   z-index: 1000;
   display: flex;
@@ -96,7 +96,7 @@
 
 @media (max-width: 640px) {
   .toast {
-    bottom: 1.25rem;
+    bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));
     width: calc(100vw - 2.5rem);
   }
 }

@@ -1,35 +1,48 @@
 "use client";
-import styles from "@/public/styles/components/Popup.module.scss";
-import { useEffect, useState } from "react";
+
+import { useCallback, useEffect, useState } from "react";
+
 import { isMobile } from "react-device-detect";
+
 import { usePreferences } from "./LanguageThemeProvider";
 
+import Toast from "./Toast";
+
+
 export default function Popup() {
+
   const { t } = usePreferences();
-  const [popup, setPopup] = useState(0);
+
+  const [visible, setVisible] = useState(false);
+
 
   useEffect(() => {
-    let count: number;
+
+    if (!isMobile) return;
+
     const storedCount = localStorage.getItem("popup");
-    if (storedCount === null) {
-      count = 1;
-    } else {
-      count = Number(storedCount) + 1;
-    }
+
+    const count = storedCount === null ? 1 : Number(storedCount) + 1;
+
     localStorage.setItem("popup", String(count));
 
-    setPopup(count);
+    const timer = setTimeout(() => setVisible(true), 5000);
+
+    return () => clearTimeout(timer);
+
   }, []);
 
+
+  const onClose = useCallback(() => setVisible(false), []);
+
+
+  if (!visible) return null;
+
+
   return (
-    <div className={styles.main}>
-      {isMobile ? (
-        <div className={`${styles.popup} ${popup >= 1 ? styles.animate : ""}`}>
-          <p>{t.popup}</p>
-        </div>
-      ) : (
-        <></>
-      )}
-    </div>
+
+    <Toast toast={{ kind: "info", message: t.popup }} onClose={onClose} />
+
   );
+
 }
